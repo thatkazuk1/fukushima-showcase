@@ -109,30 +109,41 @@ if (story) {
   const stage = story.querySelector<HTMLElement>('.stage')!;
   const laptop = story.querySelector<HTMLElement>('.laptop')!;
   const screen = story.querySelector<HTMLElement>('.laptop__screen')!;
+  const boot$ = story.querySelector<HTMLElement>('.boot')!;
+  const logo$ = story.querySelector<HTMLElement>('.boot__logo')!;
+  const bar$ = story.querySelector<HTMLElement>('.boot__bar i')!;
   const login = story.querySelector<HTMLElement>('.login')!;
   const bootLines = Array.from(story.querySelectorAll<HTMLElement>('.boot__log li'));
   const dots = Array.from(story.querySelectorAll<HTMLElement>('.login__dots i'));
   const clamp01 = (x: number): number => Math.min(1, Math.max(0, x));
   const smooth = (x: number): number => { const t = clamp01(x); return t * t * (3 - 2 * t); };
+  let tx = 0;
+  let ty = 0;
+  let k = 1;
+  let z = 0;
+
+  const transformLaptop = (): void => {
+    laptop.style.transform = reduce || z === 0
+      ? ''
+      : `translate(${tx * z}px, ${ty * z}px) scale(${1 + (k - 1) * z})`;
+  };
 
   /** Measure the laptop with no zoom. The zoom moves the middle of the screen to the middle of the page. */
   const measure = (): void => {
-    const keep = laptop.style.getPropertyValue('--z');
-    laptop.style.setProperty('--z', '0');
+    laptop.style.transform = '';
     const st = stage.getBoundingClientRect();
     const lr = laptop.getBoundingClientRect();
     const sr = screen.getBoundingClientRect();
     const cx = sr.left + sr.width / 2;
     const cy = sr.top + sr.height / 2;
-    laptop.style.setProperty('--ox', `${cx - lr.left}px`);
-    laptop.style.setProperty('--oy', `${cy - lr.top}px`);
-    laptop.style.setProperty('--tx', `${st.left + st.width / 2 - cx}px`);
-    laptop.style.setProperty('--ty', `${st.top + st.height / 2 - cy}px`);
-    laptop.style.setProperty('--k', String((Math.max(st.width / sr.width, st.height / sr.height) * 1.004).toFixed(4)));
-    laptop.style.setProperty('--z', keep || '0');
+    const ox = cx - lr.left;
+    const oy = cy - lr.top;
+    laptop.style.transformOrigin = `${ox}px ${oy}px`;
+    tx = st.left + st.width / 2 - cx;
+    ty = st.top + st.height / 2 - cy;
+    k = Number((Math.max(st.width / sr.width, st.height / sr.height) * 1.004).toFixed(4));
+    transformLaptop();
   };
-
-  const set = (name: string, v: number): void => { laptop.style.setProperty(name, v.toFixed(3)); };
 
   /** The state of the laptop for chapter c, at progress l (0 to 1) inside the chapter. */
   const laptopFor = (c: number, l: number): void => {
@@ -142,7 +153,7 @@ if (story) {
     let lines = 0;
     let loginOp = 0;
     let typed = 0;
-    let z = 0;
+    z = 0;
     if (c === BOOT_CHAPTER) {
       boot = 1;
       lines = Math.floor(clamp01((l - 0.05) / 0.5) * (bootLines.length + 0.99));
@@ -160,11 +171,11 @@ if (story) {
     } else if (c > ZOOM_CHAPTER) {
       z = 1;
     }
-    set('--boot', boot);
-    set('--logo', logo);
-    set('--bar', bar);
-    set('--login', loginOp);
-    set('--z', z);
+    boot$.style.opacity = String(boot);
+    logo$.style.opacity = String(logo);
+    bar$.style.transform = `scaleX(${bar})`;
+    login.style.opacity = String(loginOp);
+    transformLaptop();
     bootLines.forEach((li, i) => li.classList.toggle('on', i < lines));
     dots.forEach((d, i) => d.classList.toggle('on', i < typed));
     login.toggleAttribute('data-go', c === LOGIN_CHAPTER && l > 0.78);

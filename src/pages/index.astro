@@ -234,7 +234,7 @@ const chapters = [
     background: radial-gradient(110% 80% at 50% 36%, #1b1e28 0%, #0a0b10 72%);
   }
 
-  /* The laptop. The story scales it up until the screen fills the page. The script sets --z, --k, --tx, --ty, --ox and --oy. */
+  /* The script scales the laptop until the screen fills the page. It sets the transform and its origin. */
   .laptop {
     --lw: min(88vw, 1100px, calc((100svh - 400px) * 1.6));
     position: absolute;
@@ -243,8 +243,6 @@ const chapters = [
     left: 50%;
     width: var(--lw);
     margin-left: calc(var(--lw) / -2);
-    transform-origin: var(--ox, 50%) var(--oy, 50%);
-    transform: translate(calc(var(--tx, 0px) * var(--z, 0)), calc(var(--ty, 0px) * var(--z, 0))) scale(calc(1 + (var(--k, 1) - 1) * var(--z, 0)));
   }
 
   .laptop__lid {
@@ -313,7 +311,7 @@ const chapters = [
     display: grid;
     place-items: center;
     background: #000;
-    opacity: var(--boot, 1);
+    opacity: 1;
     pointer-events: none;
     font-family: var(--font-mono);
     color: #d9dbe2;
@@ -338,7 +336,7 @@ const chapters = [
     display: grid;
     justify-items: center;
     gap: 2.2cqw;
-    opacity: var(--logo, 0);
+    opacity: 0;
   }
 
   .boot__pill {
@@ -357,7 +355,7 @@ const chapters = [
   .boot__name { font-size: 1.5cqw; letter-spacing: 0.5em; padding-left: 0.5em; }
 
   .boot__bar { width: 17cqw; height: 0.3cqw; background: rgba(255, 255, 255, 0.16); border-radius: 99px; overflow: hidden; }
-  .boot__bar i { display: block; height: 100%; width: calc(var(--bar, 0) * 100%); background: rgba(255, 255, 255, 0.85); }
+  .boot__bar i { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(0); background: rgba(255, 255, 255, 0.85); }
 
   /* Login screen. It sits over the wallpaper, which shows through a blur. */
   .login {
@@ -368,7 +366,7 @@ const chapters = [
     align-content: center;
     justify-items: center;
     gap: 1.4cqw;
-    opacity: var(--login, 0);
+    opacity: 0;
     background: rgba(6, 8, 12, 0.42);
     -webkit-backdrop-filter: blur(2cqw);
     backdrop-filter: blur(2cqw);
@@ -397,14 +395,14 @@ const chapters = [
   .wp {
     opacity: 0;
     transition: opacity 1.2s ease;
-    animation: drift 50s ease-in-out infinite alternate;
+    animation: none;
     background-color: #0b0d12;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
   }
 
-  .wp.on { opacity: 1; }
+  .wp.on { opacity: 1; animation: drift 50s ease-in-out infinite alternate; }
 
   @keyframes drift {
     from { transform: scale(1); }
@@ -610,7 +608,7 @@ const chapters = [
       opacity: 1;
       transform: none;
     }
-    .wp { animation: none; transition: none; }
+    .wp, .wp.on { animation: none; transition: none; }
     .scrollhint { display: none; }
     .story__links { position: relative; right: auto; left: auto; bottom: auto; padding: 0 24px 24px; }
   }
