@@ -14,7 +14,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en" data-font="a">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -29,12 +29,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip" href="#main">Skip to the content</a>
-    <!-- TEMPORARY: Choose the page fonts. -->
-    <div class="font-picker" role="group" aria-label="Page fonts">
-      <button type="button" data-font-choice="a" aria-pressed="true">A</button>
-      <button type="button" data-font-choice="b" aria-pressed="false">B</button>
-      <button type="button" data-font-choice="c" aria-pressed="false">C</button>
-    </div>
     <slot />
     {footer && (
     <footer class="site-foot">
@@ -48,55 +42,3 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     )}
   </body>
 </html>
-
-<script>
-  // TEMPORARY: Apply the page fonts from the buttons or the address.
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.font-picker button');
-
-  function applyFont(font: string) {
-    document.documentElement.dataset.font = font;
-    buttons.forEach((button) => {
-      button.setAttribute('aria-pressed', String(button.dataset.fontChoice === font));
-    });
-  }
-
-  const font = new URL(window.location.href).searchParams.get('font');
-  applyFont(font === 'b' || font === 'c' ? font : 'a');
-
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const choice = button.dataset.fontChoice;
-      if (choice !== 'a' && choice !== 'b' && choice !== 'c') return;
-      applyFont(choice);
-      const url = new URL(window.location.href);
-      url.searchParams.set('font', choice);
-      history.replaceState(history.state, '', url);
-    });
-  });
-</script>
-
-<style>
-  .font-picker {
-    position: fixed;
-    top: 10px;
-    left: 10px;
-    z-index: 50;
-    display: flex;
-    gap: 4px;
-  }
-
-  .font-picker button {
-    font-family: var(--font-label);
-    font-size: 11px;
-    padding: 4px 8px;
-    background: rgba(0, 0, 0, 0.6);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 6px;
-    cursor: pointer;
-  }
-
-  .font-picker button[aria-pressed='true'] {
-    border-color: #fff;
-  }
-</style>

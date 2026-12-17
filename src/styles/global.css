@@ -1,10 +1,5 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource/zen-kaku-gothic-new/500.css';
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
-@import '@fontsource/instrument-serif/400.css';
-@import '@fontsource-variable/instrument-sans';
-@import '@fontsource-variable/jetbrains-mono';
 @import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/hanken-grotesk';
 @import '@fontsource/commit-mono/400.css';
@@ -26,33 +21,9 @@
   --font: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --font-jp: 'Zen Kaku Gothic New', 'Inter Variable', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
-  --font-display: 'Geist Variable', system-ui, sans-serif;
-  --font-body: 'Geist Variable', system-ui, sans-serif;
-  --font-label: 'Geist Mono Variable', ui-monospace, Menlo, monospace;
-}
-
-html[data-font='a'] {
-  --font-display: 'Geist Variable', system-ui, sans-serif;
-  --font-body: 'Geist Variable', system-ui, sans-serif;
-  --font-label: 'Geist Mono Variable', ui-monospace, Menlo, monospace;
-}
-
-html[data-font='b'] {
-  --font-display: 'Instrument Serif', Georgia, serif;
-  --font-body: 'Instrument Sans Variable', system-ui, sans-serif;
-  --font-label: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
-}
-
-html[data-font='c'] {
   --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --font-body: 'Hanken Grotesk Variable', system-ui, sans-serif;
   --font-label: 'Commit Mono', ui-monospace, Menlo, monospace;
-}
-
-html[data-font='b'] .caption__title,
-html[data-font='b'] .doc h1,
-html[data-font='b'] .doc h2 {
-  font-weight: 400;
 }
 
 html {
