@@ -1,0 +1,63 @@
+/*
+ * Pill palette. The values come from config/Theme.qml in the Fukushima repository.
+ * Dark and light are fixed hex values. Dynamic and manual are set by src/lib/theme.ts,
+ * which writes the same custom properties on the .fk element.
+ * The page around the pill is always black: it is the void.
+ */
+
+.fk {
+  --verm: #c0442b;
+  --flame-ink: #f0795a;
+  --flame-ember: #7e2812;
+  --flame-burn: #8a2c14;
+  --flame-tip: #ffb38a;
+  --flame-core: #ffd9c2;
+  --accent: var(--flame-ink);
+
+  /* Dark, the default */
+  --cream: #ececec;
+  --bright: #ffffff;
+  --dim: #8c8c8c;
+  --card-top: #171717;
+  --card-bot: #0c0c0c;
+  --border: #2b2b2b;
+  --tile: #141414;
+  --subtle: #a8a8a8;
+  --faint: #6a6a6a;
+  --icon-dim: #bdbdbd;
+  --tick-rest: #c2c2c2;
+  --ghost: #242424;
+}
+
+.fk[data-theme='light'] {
+  --cream: #2a241f;
+  --bright: #1d1814;
+  --dim: #6b635c;
+  --card-top: #f6f2ec;
+  --card-bot: #ece6df;
+  --border: #d9d1c8;
+  --tile: #e9e3dc;
+  --subtle: #5f574f;
+  --faint: #8a8078;
+  --icon-dim: #5a524b;
+  --tick-rest: #4a423c;
+  --ghost: #e3ddd5;
+}
+
+/* Dynamic and manual: the script writes every token inline. These are the warm fallback values. */
+.fk[data-theme='dynamic'],
+.fk[data-theme='manual'] {
+  --card-top: #302921;
+  --card-bot: #211b13;
+  --border: #4f4539;
+  --tile: #18120b;
+  --cream: #e6d6cb;
+  --bright: #fff6f0;
+  --subtle: #b9a99e;
+  --dim: #8a7d74;
+  --faint: #6f635b;
+  --icon-dim: #b9a99e;
+  --tick-rest: #e6d6cb;
+  --ghost: #3b342b;
+  --accent: #f5bd6f;
+}

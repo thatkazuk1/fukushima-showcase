@@ -1,0 +1,617 @@
+---
+import Base from '../layouts/Base.astro';
+import Pill from '../components/Pill.astro';
+import { facts } from '../data/fukushima';
+import { wallpapers } from '../lib/theme';
+
+/** One caption for each chapter of the scroll story. */
+const chapters = [
+  {
+    key: 'boot',
+    kicker: 'Fukushima',
+    title: 'Start with a laptop.',
+    text: 'It runs Linux and Hyprland. Scroll to turn it on.',
+  },
+  {
+    key: 'login',
+    kicker: 'Sign in',
+    title: 'Sign in.',
+    text: 'Fukushima starts when you sign in to a Hyprland session.',
+  },
+  {
+    key: 'intro',
+    kicker: 'The desktop',
+    title: 'In the beginning, there was a wallpaper.',
+    text: 'A bare desktop. Nothing else is on the screen.',
+  },
+  {
+    key: 'pill',
+    kicker: '01 · The pill',
+    title: 'Then there was the pill.',
+    text: 'Fukushima is a desktop shell for Hyprland. The pill shows the time, the workspace and the battery.',
+  },
+  {
+    key: 'workspaces',
+    kicker: '02 · Workspaces',
+    title: 'One pill. One menu.',
+    text: 'Hover the pill and it becomes a menu. Switch workspace, and the marker flows to the next dot. Then the dots turn into numbers.',
+  },
+  {
+    key: 'launcher',
+    kicker: '03 · Launcher',
+    title: 'Find an app. Open it.',
+    text: 'The pill grows into a launcher. Type to search your apps. Type a sum, and it gives the answer.',
+  },
+  {
+    key: 'calendar',
+    kicker: '04 · Calendar',
+    title: 'Your month. Your events.',
+    text: 'The pill grows into a calendar. It can add events from your Google Calendar. Fukushima only reads them.',
+    link: { href: '/google-data/', label: 'Google Calendar and your data' },
+  },
+  {
+    key: 'theme',
+    kicker: '05 · Theme',
+    title: 'Your colours. From your wallpaper.',
+    text: 'In Dynamic mode, the pill takes its colours from the wallpaper. Try Light, Dark or Manual.',
+  },
+  {
+    key: 'weather',
+    kicker: '06 · Weather',
+    title: 'The sky. At a glance.',
+    text: 'The pill shows the weather now, the next hours and five days. Type a town to try it. The numbers are examples.',
+  },
+  {
+    key: 'notifications',
+    kicker: '07 · Notifications',
+    title: 'Quiet until it matters.',
+    text: 'A notification arrives as a card on the pill. Then it waits in the inbox. Open the inbox, or switch on Do not disturb.',
+  },
+  {
+    key: 'usage',
+    kicker: '08 · Usage',
+    title: 'Know your limits before you hit them.',
+    text: 'One ring for each AI provider. The rings turn to flame at 80 percent and to red at 95. Scroll to add load.',
+  },
+  {
+    key: 'wallpaper',
+    kicker: '09 · Wallpaper',
+    title: 'Change the wallpaper. Watch the wave.',
+    text: 'Pick a wallpaper in the strip. Fukushima applies it with a wave, and the pill colours follow. Scroll to see it.',
+  },
+  {
+    key: 'sound',
+    kicker: '10 · Sound',
+    title: 'Hear it. Set it.',
+    text: 'Set the volume and the microphone. Choose the output device. Scroll, and the media card shows what plays.',
+  },
+  {
+    key: 'record',
+    kicker: '11 · Record',
+    title: 'Record the screen.',
+    text: 'Choose a source and tap Start. Nothing records on this page. It adds an example clip to the list.',
+  },
+  {
+    key: 'system',
+    kicker: '12 · System',
+    title: 'Watch the load. Watch the charge.',
+    text: 'Three gauges show the processor, the graphics card and the memory. Scroll, and the battery card shows the charge.',
+  },
+  {
+    key: 'display',
+    kicker: '13 · Display',
+    title: 'Light for the room.',
+    text: 'Set the brightness, the colour and the scale. Scroll to dim the screen and switch on Night light.',
+  },
+  {
+    key: 'network',
+    kicker: '14 · Network',
+    title: 'Connected. Or not.',
+    text: 'See the Wi-Fi network, the speed and the other networks. Scroll, and the Bluetooth devices show. The names are examples.',
+  },
+  {
+    key: 'clipboard',
+    kicker: '15 · Clipboard',
+    title: 'Everything you copied.',
+    text: 'Search the clipboard history. Hold the broom for one second to wipe it. The entries are examples.',
+  },
+  {
+    key: 'appearance',
+    kicker: '16 · Appearance',
+    title: 'Make it yours.',
+    text: 'Scroll to see the clock options and the font list. Pick a font, and the whole pill changes.',
+  },
+  {
+    key: 'power',
+    kicker: '17 · Power',
+    title: 'Then, quiet.',
+    text: 'Lock, log out, suspend, restart or shut down. Each one is one tap. In this demo, no button runs.',
+  },
+];
+---
+
+<Base
+  footer={false}
+  title="Fukushima, a desktop shell for Hyprland"
+  description="Fukushima is an open-source desktop shell for Hyprland on Linux. One small pill grows into a launcher, a calendar, a theme switch and more. It can show your Google Calendar events, read-only."
+>
+  <main id="main">
+    <section class="story" id="story" style={`--n: ${chapters.length}`} aria-label="Fukushima, one feature at a time">
+      <div class="stage">
+        <div class="laptop" aria-hidden="true">
+          <div class="laptop__lid">
+            <div class="laptop__screen">
+              <div class="wps">
+                {wallpapers.map((w, i) => (
+                  <div class={`wp${i === 0 ? ' on' : ''}`} data-id={w.id} data-bg={i === 0 ? undefined : w.full} style={i === 0 ? `background-image: url('${w.full}')` : undefined}></div>
+                ))}
+              </div>
+              <div class="grain"></div>
+
+              <div class="login">
+                <p class="login__clock"><b>09:41</b><span>Thursday, 17 December</span></p>
+                <div class="login__avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.7 3.7-5.6 7.2-5.6s6.3 1.9 7.2 5.6"/></svg></div>
+                <p class="login__name">demo</p>
+                <div class="login__field"><span class="login__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+                <p class="login__hint">Hyprland session</p>
+                <p class="login__welcome">Welcome</p>
+              </div>
+
+              <div class="boot">
+                <ol class="boot__log">
+                  <li>[ OK ] Reached target Basic System</li>
+                  <li>[ OK ] Started Login Service</li>
+                  <li>[ OK ] Started Network Manager</li>
+                  <li>[ OK ] Reached target Graphical Interface</li>
+                  <li>[ OK ] Started Hyprland</li>
+                </ol>
+                <div class="boot__logo">
+                  <span class="boot__pill"><i></i><i></i><i></i></span>
+                  <span class="boot__name">FUKUSHIMA</span>
+                  <span class="boot__bar"><i></i></span>
+                </div>
+              </div>
+            </div>
+            <i class="laptop__cam"></i>
+          </div>
+          <div class="laptop__base"></div>
+        </div>
+
+        <Pill />
+
+        <ol class="captions">
+          {chapters.map((c, i) => (
+            <li class={`caption${i === 0 ? ' on' : ''}`} data-key={c.key}>
+              <p class="caption__kicker">{c.kicker}</p>
+              {i === 0 ? <h1 class="caption__title">{c.title}</h1> : <h2 class="caption__title">{c.title}</h2>}
+              <p class="caption__text">{c.text}</p>
+              {'link' in c && c.link && <p class="caption__text"><a href={c.link.href}>{c.link.label}</a></p>}
+            </li>
+          ))}
+        </ol>
+
+        <p class="scrollhint" aria-hidden="true"><span>Scroll</span><i></i></p>
+
+        <p class="story__links">
+          <a href="/google-data/">Google data</a>
+          <span aria-hidden="true">•</span>
+          <a href="/privacy/">Privacy Policy</a>
+          <span aria-hidden="true">•</span>
+          <a class="story__gh" href={facts.repo} rel="noopener" aria-label="Fukushima on GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+        </p>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  import '../lib/story';
+</script>
+
+<noscript>
+  <style>
+    .fk[data-away] .pill { transform: none; opacity: 1; }
+    .fk[data-away] ~ .keys, .fk[data-away] ~ .demo__note { opacity: 1; }
+    .boot, .login { display: none; }
+  </style>
+</noscript>
+
+<style is:global>
+  /* --- Story --- */
+  .story {
+    position: relative;
+    height: calc(100vh + var(--n) * 80vh);
+    height: calc(100svh + var(--n) * 80svh);
+    background: #000;
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: radial-gradient(110% 80% at 50% 36%, #1b1e28 0%, #0a0b10 72%);
+  }
+
+  /* The laptop. The story scales it up until the screen fills the page. The script sets --z, --k, --tx, --ty, --ox and --oy. */
+  .laptop {
+    --lw: min(88vw, 1100px, calc((100svh - 400px) * 1.6));
+    position: absolute;
+    z-index: 1;
+    top: clamp(20px, 5vh, 64px);
+    left: 50%;
+    width: var(--lw);
+    margin-left: calc(var(--lw) / -2);
+    transform-origin: var(--ox, 50%) var(--oy, 50%);
+    transform: translate(calc(var(--tx, 0px) * var(--z, 0)), calc(var(--ty, 0px) * var(--z, 0))) scale(calc(1 + (var(--k, 1) - 1) * var(--z, 0)));
+  }
+
+  .laptop__lid {
+    --bez: clamp(6px, 1.1vw, 14px);
+    position: relative;
+    padding: var(--bez);
+    background: linear-gradient(180deg, #2b2e37, #16181d);
+    border-radius: 14px 14px 5px 5px;
+    box-shadow: inset 0 0 0 1px #3b3f4a, 0 40px 90px rgba(0, 0, 0, 0.65);
+  }
+
+  .laptop__screen {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    isolation: isolate;
+    container-type: inline-size;
+    border-radius: 4px;
+    background: #000;
+  }
+
+  .laptop__cam {
+    position: absolute;
+    top: calc(var(--bez) / 2 - 2px);
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #08090b;
+    box-shadow: 0 0 0 1px #3b3f4a;
+  }
+
+  .laptop__base {
+    position: relative;
+    height: clamp(8px, 1.5vw, 17px);
+    margin: 0 -3.5%;
+    background: linear-gradient(180deg, #3d414c, #1a1c22);
+    border-radius: 0 0 22px 22px / 0 0 11px 11px;
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.55);
+  }
+
+  .laptop__base::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 14%;
+    height: 46%;
+    transform: translateX(-50%);
+    background: #101217;
+    border-radius: 0 0 9px 9px;
+  }
+
+  .wps,
+  .wp,
+  .grain {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Boot screen. */
+  .boot {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    background: #000;
+    opacity: var(--boot, 1);
+    pointer-events: none;
+    font-family: var(--font-mono);
+    color: #d9dbe2;
+  }
+
+  .boot__log {
+    position: absolute;
+    left: 3.2cqw;
+    bottom: 3cqw;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.05cqw;
+    line-height: 1.7;
+    color: rgba(217, 219, 226, 0.5);
+  }
+
+  .boot__log li { opacity: 0; transition: opacity 0.2s; }
+  .boot__log li.on { opacity: 1; }
+
+  .boot__logo {
+    display: grid;
+    justify-items: center;
+    gap: 2.2cqw;
+    opacity: var(--logo, 0);
+  }
+
+  .boot__pill {
+    display: flex;
+    align-items: center;
+    gap: 1.1cqw;
+    padding: 1.4cqw 2.6cqw;
+    border: 0.18cqw solid rgba(255, 255, 255, 0.8);
+    border-radius: 999px;
+  }
+
+  .boot__pill i { width: 1.2cqw; height: 1.2cqw; border-radius: 50%; background: rgba(255, 255, 255, 0.85); }
+  .boot__pill i:nth-child(2) { width: 3.6cqw; border-radius: 999px; }
+  .boot__pill i:nth-child(3) { opacity: 0.45; }
+
+  .boot__name { font-size: 1.5cqw; letter-spacing: 0.5em; padding-left: 0.5em; }
+
+  .boot__bar { width: 17cqw; height: 0.3cqw; background: rgba(255, 255, 255, 0.16); border-radius: 99px; overflow: hidden; }
+  .boot__bar i { display: block; height: 100%; width: calc(var(--bar, 0) * 100%); background: rgba(255, 255, 255, 0.85); }
+
+  /* Login screen. It sits over the wallpaper, which shows through a blur. */
+  .login {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1.4cqw;
+    opacity: var(--login, 0);
+    background: rgba(6, 8, 12, 0.42);
+    -webkit-backdrop-filter: blur(2cqw);
+    backdrop-filter: blur(2cqw);
+    pointer-events: none;
+    color: #fff;
+  }
+
+  .login__clock { position: absolute; top: 5cqw; left: 0; right: 0; margin: 0; display: grid; justify-items: center; gap: 0.5cqw; text-shadow: 0 0.1cqw 1cqw rgba(0, 0, 0, 0.4); }
+  .login__clock b { font-size: 6.4cqw; font-weight: 300; letter-spacing: -0.02em; line-height: 1; }
+  .login__clock span { font-size: 1.5cqw; color: rgba(255, 255, 255, 0.78); }
+
+  .login__avatar { display: grid; place-items: center; width: 9cqw; height: 9cqw; border-radius: 50%; background: rgba(255, 255, 255, 0.16); border: 0.15cqw solid rgba(255, 255, 255, 0.32); margin-top: 6cqw; }
+  .login__avatar svg { width: 5cqw; height: 5cqw; }
+  .login__name { margin: 0; font-size: 2cqw; font-weight: 500; }
+
+  .login__field { display: grid; align-items: center; width: 23cqw; height: 3.8cqw; padding: 0 1.6cqw; background: rgba(255, 255, 255, 0.14); border: 0.12cqw solid rgba(255, 255, 255, 0.28); border-radius: 999px; }
+  .login__dots { display: flex; gap: 0.8cqw; }
+  .login__dots i { width: 0.9cqw; height: 0.9cqw; border-radius: 50%; background: #fff; opacity: 0; transform: scale(0.4); transition: opacity 0.15s, transform 0.15s; }
+  .login__dots i.on { opacity: 1; transform: none; }
+
+  .login__hint, .login__welcome { margin: 0; font-size: 1.2cqw; color: rgba(255, 255, 255, 0.7); transition: opacity 0.3s; }
+  .login__welcome { position: absolute; bottom: 9cqw; font-size: 1.8cqw; color: #fff; opacity: 0; }
+  .login[data-go] .login__welcome { opacity: 1; }
+  .login[data-go] .login__hint { opacity: 0; }
+
+  .wp {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    animation: drift 50s ease-in-out infinite alternate;
+    background-color: #0b0d12;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .wp.on { opacity: 1; }
+
+  @keyframes drift {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
+
+  .grain {
+    pointer-events: none;
+    opacity: 0.16;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .stage .demo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+  }
+
+  .stage .demo__note {
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .stage .key {
+    background: rgba(8, 8, 12, 0.6);
+    backdrop-filter: blur(8px);
+  }
+
+  /* Captions */
+  .captions {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .caption {
+    position: absolute;
+    left: clamp(20px, 3.5vw, 48px);
+    bottom: clamp(64px, 10vh, 110px);
+    width: min(19rem, calc(100vw - 40px));
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.5s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    text-shadow: 0 1px 24px rgba(0, 0, 0, 0.55);
+  }
+
+  .caption.on {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.2s;
+  }
+
+  .caption a { pointer-events: auto; }
+
+  .caption__kicker {
+    margin: 0 0 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .caption__title {
+    margin: 0 0 14px;
+    font-size: clamp(28px, 3.2vw, 46px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .caption__text {
+    margin: 0 0 10px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .caption a { color: #fff; }
+
+  /* The first three chapters happen on the laptop. Their captions sit low and centred. */
+  .caption[data-key='boot'],
+  .caption[data-key='login'],
+  .caption[data-key='intro'] {
+    left: 0;
+    right: 0;
+    bottom: clamp(84px, 11vh, 140px);
+    width: auto;
+    margin: 0 auto;
+    max-width: 46rem;
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  .caption[data-key='boot'] .caption__title,
+  .caption[data-key='login'] .caption__title,
+  .caption[data-key='intro'] .caption__title {
+    font-size: clamp(28px, 4.4vw, 60px);
+  }
+
+  .scrollhint {
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+    transition: opacity 0.4s;
+  }
+
+  .scrollhint.gone { opacity: 0; }
+
+  .scrollhint i {
+    display: block;
+    width: 1px;
+    height: 34px;
+    background: linear-gradient(rgba(255, 255, 255, 0.7), transparent);
+    transform-origin: top;
+    animation: hint 2.2s ease-in-out infinite;
+  }
+
+  @keyframes hint {
+    0% { transform: scaleY(0); opacity: 0; }
+    40% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
+  }
+
+  .story__links {
+    position: absolute;
+    right: clamp(20px, 3.5vw, 48px);
+    bottom: 22px;
+    z-index: 4;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .story__links a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  }
+
+  .story__links a:hover { color: #fff; }
+  .story__links span { color: rgba(255, 255, 255, 0.4); }
+  .story__links { align-items: center; }
+  .story__gh { display: inline-flex; }
+  .story__gh svg { width: 16px; height: 16px; }
+
+  /* --- Small screens: the caption goes to the bottom, centred --- */
+  @media (max-width: 1100px) {
+    .caption:not([data-key='boot']):not([data-key='login']):not([data-key='intro']) {
+      left: 20px;
+      right: 20px;
+      bottom: 64px;
+      width: auto;
+    }
+    .caption__title { font-size: 28px; }
+    .caption__text { font-size: 15px; }
+    .story__links { left: 20px; right: auto; }
+    .scrollhint { bottom: 60px; }
+  }
+
+  /* --- Reduced motion: no pinning, no drift. The reader clicks the pill. --- */
+  @media (prefers-reduced-motion: reduce) {
+    .story { height: auto; }
+    .stage { position: relative; height: auto; min-height: 100vh; padding-bottom: 8px; }
+    .stage .demo { position: relative; }
+    .captions { position: relative; padding: 48px 24px 120px; }
+    .caption[data-key='boot'],
+    .caption[data-key='login'] { display: none; }
+    .laptop { inset: 0; width: auto; margin: 0; transform: none; }
+    .laptop__lid { height: 100%; padding: 0; border-radius: 0; box-shadow: none; background: none; }
+    .laptop__screen { aspect-ratio: auto; height: 100%; border-radius: 0; }
+    .laptop__base, .laptop__cam, .boot, .login { display: none; }
+    .caption,
+    .caption[data-key='intro'] {
+      position: static;
+      width: auto;
+      max-width: 40rem;
+      margin: 0 0 56px;
+      padding: 0;
+      text-align: left;
+      opacity: 1;
+      transform: none;
+    }
+    .wp { animation: none; transition: none; }
+    .scrollhint { display: none; }
+    .story__links { position: relative; right: auto; left: auto; bottom: auto; padding: 0 24px 24px; }
+  }
+</style>

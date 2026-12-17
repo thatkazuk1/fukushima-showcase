@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import { facts } from '../data/fukushima';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Show the site footer. The home page has its own links, so it turns the footer off. */
+  footer?: boolean;
+}
+
+const { title, description, footer = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <slot />
+    {footer && (
+    <footer class="site-foot">
+      <a href="/">Home</a>
+      <a href="/google-data/">Google data</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/credits/">Credits</a>
+      <a href={facts.repo} rel="noopener">GitHub</a>
+      <a href={`mailto:${facts.contact}`}>{facts.contact}</a>
+    </footer>
+    )}
+  </body>
+</html>

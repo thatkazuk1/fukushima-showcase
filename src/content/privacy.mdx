@@ -1,0 +1,135 @@
+import { facts } from '../data/fukushima';
+import ScopeTable from '../components/ScopeTable.astro';
+
+export const updated = new Date(facts.policyUpdated).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+<p class="meta">Last updated: {updated}</p>
+
+This policy applies to the Fukushima app and to the Google user data that the app accesses. [Go to the Fukushima home page](/).
+
+## Summary
+
+- Fukushima reads your Google Calendar events and your list of calendars. It shows them on your computer.
+- The data stays on your computer. Fukushima sends it to no other party.
+- The developer receives no data. No server of the developer is in the path.
+- Fukushima does not use the data for advertising. It does not use the data to train AI or machine-learning models.
+- You can disconnect at any time. Disconnect deletes the stored tokens.
+
+## Who is responsible
+
+{facts.developer} is the developer of Fukushima. Contact: [{facts.contact}](mailto:{facts.contact}).
+
+Fukushima can use a Google client that the developer owns. It can also use a Google client that you create in your own Google Cloud project. See [Your own Google client](#your-own-google-client).
+
+## Google user data that Fukushima accesses
+
+Fukushima asks for the permissions below. It asks for no other permission. Each permission is read-only.
+
+<ScopeTable />
+
+Fukushima never creates, changes or deletes a Google event or a Google calendar. Fukushima does not request event descriptions, locations, guests or attachments.
+
+## How Fukushima uses the data
+
+Fukushima uses the data for one purpose. It shows your Google events in the calendar, next to your local events. The events appear as a dot on the month grid and as a list for each day.
+
+- Fukushima reads events from {facts.daysBack} days in the past to {facts.daysAhead} days in the future.
+- Fukushima updates the events when the shell starts and every 15 minutes. It also updates them after you connect or disconnect an account.
+- Fukushima uses the email address only to show the account and to name the token file.
+- No other part of Fukushima uses the Google data.
+
+<mark class="todo">TODO: The setup guide says that the events update "when the calendar opens". The code updates them when the shell starts and every 15 minutes. The text above follows the code. Fix the guide in the Fukushima repository.</mark>
+
+## How Fukushima stores the data
+
+Fukushima keeps its files in a folder on your computer: <code>{facts.stateDir}</code>. The folder permission is 0700. Each file permission is 0600. Only your user account can read them.
+
+| Item | Where | How long |
+|---|---|---|
+| OAuth client ID and client secret | File <code>client.json</code> in the folder | Until you delete the file |
+| Account email address, access token and refresh token | One file for each linked account, named with the email address | Until you disconnect the account or delete the file |
+| Events and calendar names | Computer memory only. Fukushima does not write them to disk. | Until the shell stops, or until the next update replaces them |
+
+Fukushima does not encrypt the token files. File permission protects them. Use disk encryption to protect them if your computer can be lost or stolen.
+
+## How Fukushima shares the data
+
+Fukushima does not share Google user data. It does not transfer the data to any other party. This includes advertising platforms, data brokers and information resellers.
+
+- Fukushima does not use the data to show advertisements.
+- Fukushima does not use the data to decide credit-worthiness or for lending.
+- Fukushima does not use the data to train AI or machine-learning models.
+- No person reads your data. The developer receives no data, so the developer cannot read it.
+
+The data goes in one direction only. A helper script on your computer, <code>scripts/gcal.py</code>, sends requests directly to Google over HTTPS. Google returns the data to your computer.
+
+## Google API Services User Data Policy
+
+The use of information received from Google Workspace scopes will adhere to the [Google User Data Policy](https://developers.google.com/workspace/workspace-api-user-data-developer-policy), including the Limited Use requirements. Fukushima also follows the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy).
+
+In plain words, the Limited Use requirements mean this for Fukushima:
+
+- Fukushima uses Google data only to give the calendar feature that you see in the app.
+- Fukushima does not transfer the data, except to give that feature, for security, or to obey the law.
+- Fukushima does not let a person read the data, except with your agreement, for security, or to obey the law.
+- Fukushima does not sell the data or use it for advertising.
+
+<mark class="todo">TODO: The first sentence of this section is the example sentence from Google's Workspace policy page (page updated 2026-09-03, read 2026-12-17). Read the page again on the day that you submit, because Google can change the wording.</mark>
+
+## How Fukushima protects the data
+
+- Fukushima and Google exchange data over HTTPS only.
+- Fukushima signs you in with the standard OAuth method for desktop apps: a browser window and a local loopback address.
+- Token files use the file permissions that this policy describes.
+- There is no server of the developer, so there is no central store of your data that someone can break into.
+- The source code is open. You can read it on [GitHub]({facts.repo}).
+
+## Retention and deletion
+
+The developer holds no copy of your data, so the developer has nothing to delete. You control all the data on your computer.
+
+| You want to | What to do |
+|---|---|
+| Remove one Google account | Open the Calendars surface in Fukushima. Click the ✕ next to the account. Fukushima revokes the token at Google and deletes the account file. |
+| Hide all Google events without a disconnect | Set <code>gcalEnabled</code> to <code>false</code> in <code>{facts.flagsFile}</code>. Fukushima then stops all requests to Google. |
+| Revoke access at Google | Open [myaccount.google.com/connections](https://myaccount.google.com/connections). Remove Fukushima. |
+| Delete all Fukushima data for Google | Disconnect each account. Then delete the folder <code>{facts.stateDir}</code>. This also deletes <code>client.json</code>. |
+
+If your computer is offline, the revoke request at Google can fail when you disconnect. Fukushima still deletes the account file. In this case, revoke access at Google as the table shows.
+
+Events leave the computer memory when the shell stops.
+
+## Your own Google client
+
+You can connect Fukushima with a Google client that you create in your own Google Cloud project. The [setup guide]({facts.setupGuide}) shows how.
+
+- You own that Google Cloud project and its client. The developer has no access to it.
+- The client ID and the client secret stay in the file <code>client.json</code> on your computer.
+- The permissions and the data handling in this policy are the same.
+
+## This website
+
+This policy is on fukushima.kazuki.uk, the website of the Fukushima app.
+
+- The website sets no cookies and has no analytics.
+- The website stores nothing in your browser. The interactive demo on the home page keeps your choices in memory only. A reload resets them.
+- The website loads no font and no script from another party. It serves its own fonts.
+- The demo runs in your browser. It sends nothing to any server. The calendar events and the other values in the demo are examples.
+- The host of the website can keep logs of visits under its own privacy statement.
+
+<mark class="todo">TODO: Name the host of the site here (for example GitHub Pages or Cloudflare Pages), and link its privacy statement.</mark>
+
+## Changes to this policy
+
+The developer changes this page before a new version of Fukushima uses Google data in a new way. Google asks for your consent again if a new version needs more permissions. The date at the top of the page shows the last change.
+
+<mark class="todo">TODO: Confirm that you accept the commitment in the paragraph above.</mark>
+
+## Contact
+
+Questions about this policy or about your data: [{facts.contact}](mailto:{facts.contact}).

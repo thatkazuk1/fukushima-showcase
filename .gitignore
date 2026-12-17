@@ -1,0 +1,11 @@
+# Build output and tools
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Private agent files (see the docs layout)
+CLAUDE.md
+.claude/
+.agents/
+.dispatch/

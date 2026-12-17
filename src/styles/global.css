@@ -1,0 +1,186 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource/zen-kaku-gothic-new/500.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --void: #000;
+  --text: #f2f2f2;
+  --text-dim: #9a9ba8;
+  --text-faint: #6b6c78;
+  --blue: #9fb0ff;
+  --font: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-jp: 'Zen Kaku Gothic New', 'Inter Variable', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+}
+
+html {
+  background: var(--void);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--void);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  color: #000;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.skip:focus {
+  left: 8px;
+}
+
+mark.todo {
+  color: #1c1500;
+  background: #f5d76e;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* Long reading pages (the privacy policy) */
+.doc {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 72px 24px 120px;
+}
+
+.doc h1 {
+  margin: 0 0 8px;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.doc h2 {
+  margin: 56px 0 14px;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+.doc p,
+.doc li {
+  color: #c8c9d2;
+}
+
+.doc ul {
+  padding-left: 1.2em;
+}
+
+.doc li {
+  margin: 6px 0;
+}
+
+.doc code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 1px 6px;
+  color: #e8e8f0;
+  background: #15151b;
+  border: 1px solid #25252e;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+
+.doc table {
+  width: 100%;
+  margin: 20px 0 28px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.doc th,
+.doc td {
+  padding: 12px 14px 12px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #25252e;
+  color: #c8c9d2;
+}
+
+.doc th {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.doc .meta {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: center;
+  padding: 32px 24px 48px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+
+.site-foot a {
+  color: var(--text-dim);
+  text-decoration: none;
+}
+
+.site-foot a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .doc table,
+  .doc thead,
+  .doc tbody,
+  .doc tr,
+  .doc th,
+  .doc td {
+    display: block;
+  }
+  .doc thead {
+    display: none;
+  }
+  .doc td {
+    padding: 4px 0;
+    border: 0;
+  }
+  .doc tr {
+    padding: 12px 0;
+    border-bottom: 1px solid #25252e;
+  }
+}

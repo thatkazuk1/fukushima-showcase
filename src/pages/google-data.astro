@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import ScopeTable from '../components/ScopeTable.astro';
+import { facts } from '../data/fukushima';
+---
+
+<Base
+  title="Fukushima and your Google data"
+  description="What Fukushima reads from your Google Calendar, which permissions it asks for, and why."
+>
+  <main id="main" class="doc">
+    <h1>Fukushima and your Google data</h1>
+    <p>
+      Fukushima can show events from your own Google Calendar. The events appear in the calendar, next to your local events.
+      This page gives a short summary. The <a href="/privacy/">Privacy Policy</a> has the full text.
+    </p>
+
+    <h2>In short</h2>
+    <ul>
+      <li><strong>Read-only.</strong> Fukushima never creates, changes or deletes a Google event.</li>
+      <li><strong>Direct.</strong> Fukushima runs only on your computer. It talks directly to Google. No server of the developer is in between.</li>
+      <li><strong>Private.</strong> The developer receives no data. Fukushima has no analytics, no crash reports and no advertising. It does not train AI on your data.</li>
+    </ul>
+
+    <h2>Permissions</h2>
+    <p>Fukushima asks Google for the permissions below. It asks for no other permission.</p>
+    <ScopeTable />
+    <p>
+      Fukushima needs read access because it shows your events. It does not write to Google Calendar, so it does not ask for write access.
+      You can disconnect your Google account at any time.
+    </p>
+
+    <h2>Open source</h2>
+    <p>
+      Fukushima is free software under the {facts.license} license. You can read the code in the <a href={facts.repo} rel="noopener">GitHub repository</a>.
+      {facts.developer} builds and maintains Fukushima. For questions about the app or your data, write to
+      <a href={`mailto:${facts.contact}`}> {facts.contact}</a>.
+    </p>
+
+    <p><a href="/privacy/">Read the Privacy Policy</a></p>
+  </main>
+</Base>

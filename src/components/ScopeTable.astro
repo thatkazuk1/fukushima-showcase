@@ -1,0 +1,18 @@
+---
+import { scopes } from '../data/fukushima';
+---
+
+<table class="scopes">
+  <thead>
+    <tr><th>Permission</th><th>Google data</th><th>Why Fukushima needs it</th></tr>
+  </thead>
+  <tbody>
+    {scopes.map((s) => (
+      <tr>
+        <td data-label="Permission"><code>{s.id}</code></td>
+        <td data-label="Google data">{s.data}</td>
+        <td data-label="Why Fukushima needs it">{s.why}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

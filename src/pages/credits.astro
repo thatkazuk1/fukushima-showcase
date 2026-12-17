@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { wallpapers } from '../lib/theme';
+---
+
+<Base
+  title="Wallpaper credits | Fukushima"
+  description="The wallpapers in the Fukushima demo are public-domain paintings and prints. This page lists each work and its source."
+>
+  <main id="main" class="doc">
+    <h1>Wallpaper credits</h1>
+    <p>
+      The wallpapers in the demo on the <a href="/">home page</a> are paintings and prints in the public domain.
+      The pictures come from Wikimedia Commons. Each row links to the page of the picture.
+      The demo resizes and crops the pictures to fit the screen.
+    </p>
+    <table>
+      <thead>
+        <tr><th>Work</th><th>Artist</th><th>Year</th><th>Source</th></tr>
+      </thead>
+      <tbody>
+        {wallpapers.map((w) => (
+          <tr>
+            <td>{w.name}</td>
+            <td>{w.artist}</td>
+            <td>{w.year}</td>
+            <td><a href={w.source} rel="noopener">Wikimedia Commons</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>The fonts, the code and the example data in the demo are part of the Fukushima site. They are not from these sources.</p>
+  </main>
+</Base>

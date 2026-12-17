@@ -1,0 +1,2269 @@
+---
+/**
+ * The live Fukushima pill. It is a recreation in HTML, CSS and TypeScript. It is not a screen capture.
+ * All sizes are in "logical pixels" of the app: calc(N * var(--u)). The script sets --u from the viewport.
+ * The values in the demo (events, wallpapers) are examples.
+ *
+ * Surfaces: calendar, launcher, wallpaper, weather, usage, inbox and toast, workspaces (hover menu and OSD),
+ * sound, recorder, media, battery, system, display, power, Wi-Fi, Bluetooth, clipboard, and the Appearance
+ * pages (pill layout, theme, font, interface, update). See .claude/product/live-survey.md for the open points.
+ */
+---
+
+<section class="demo" aria-label="Interactive demo of the Fukushima pill. The values are examples.">
+  <div class="fk" id="fk" data-theme="dark" data-away>
+    <div class="pill" id="pill" data-open="">
+      <div class="bar" id="bar">
+        <span class="bar__day" id="bar-day">Thu</span>
+        <button class="bar__time" id="bar-time" type="button" aria-label="Open the menu" aria-haspopup="true">09:41:00</button>
+        <span class="bar__ws" id="bar-ws" title="Workspace">1</span>
+        <span class="bar__kb" title="Keyboard layout">US</span>
+        <span class="bar__rings" aria-hidden="true">
+          <i style="--p:.04"></i><i style="--p:.24"></i><i style="--p:.0"></i>
+        </span>
+        <span class="bar__bat" title="Battery">99%</span>
+      </div>
+
+      <div class="surf" data-surf="calendar" inert aria-hidden="true">
+        <div class="surf__in">
+          <header class="s-head">
+            <span class="jp" aria-hidden="true">暦</span>
+            <b class="s-title" id="cal-title">DECEMBER 2026</b>
+            <span class="grow"></span>
+            <button class="ib" id="cal-src" type="button" aria-pressed="true" aria-label="Show Google events (examples)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
+            </button>
+            <button class="ib" id="cal-prev" type="button" aria-label="Previous month">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            </button>
+            <button class="ib" id="cal-next" type="button" aria-label="Next month">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </header>
+          <div class="cal-dow" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <ul class="agenda" id="cal-list" aria-live="polite"></ul>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="launcher" inert aria-hidden="true">
+        <div class="surf__in">
+          <label class="search">
+            <span class="jp" aria-hidden="true">探</span>
+            <input id="l-input" type="text" placeholder="Search apps" autocomplete="off" spellcheck="false" aria-label="Search apps" />
+            <span class="count" id="l-count">20 / 20</span>
+          </label>
+          <div class="l-calc" id="l-calc" hidden><span>= <b id="l-calc-v"></b></span><span class="faint" id="l-calc-ret">↵ copy</span></div>
+          <ul class="l-list" id="l-list" role="listbox" aria-label="Applications"></ul>
+          <p class="l-empty" id="l-empty" hidden>No matches</p>
+          <p class="l-hint" id="l-hint">⭳ Drag an AppImage onto the pill</p>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="clipboard" inert aria-hidden="true">
+        <div class="surf__in cb">
+          <label class="search">
+            <span class="jp" aria-hidden="true">控</span>
+            <input id="cb-input" type="text" placeholder="Search clipboard" autocomplete="off" spellcheck="false" aria-label="Search clipboard" />
+            <span class="count" id="cb-count">10 / 10</span>
+            <button type="button" class="cb-wipe" id="cb-wipe" aria-label="Hold to wipe the history" title="hold to wipe"><span class="jp" aria-hidden="true">掃</span></button>
+          </label>
+          <div class="cb-hair" aria-hidden="true"><i id="cb-sweep"></i></div>
+          <ul class="cb-list" id="cb-list" role="listbox" aria-label="Clipboard history (examples)"></ul>
+          <p class="l-empty" id="cb-empty" hidden>History empty</p>
+          <p class="l-hint" id="cb-note">Hold 掃 to wipe the history.</p>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="wallpaper" inert aria-hidden="true">
+        <div class="surf__in wpx">
+          <header class="wpx-head">
+            <span class="wpx-path">~/Pictures/wallpapers</span>
+            <span class="grow"></span>
+            <span class="wpx-demo">Demo effect</span>
+            <div class="seg seg--sm" id="fx-chips" role="radiogroup" aria-label="Demo effect of the change">
+              <button type="button" role="radio" data-fx="wave" aria-checked="true" title="The effect that Fukushima uses">Wave</button>
+              <button type="button" role="radio" data-fx="grow" aria-checked="false" title="Demo effect">Grow</button>
+              <button type="button" role="radio" data-fx="wipe" aria-checked="false" title="Demo effect">Wipe</button>
+              <button type="button" role="radio" data-fx="fade" aria-checked="false" title="Demo effect">Fade</button>
+              <button type="button" role="radio" data-fx="none" aria-checked="false" title="Demo effect">None</button>
+            </div>
+            <button type="button" class="wpx-fit" id="wpx-fit" title="How the wallpaper fits the screen">Cover</button>
+          </header>
+          <div class="wpx-body">
+            <span class="jp wpx-ghost" aria-hidden="true">壁</span>
+            <div class="strip" id="strip" role="listbox" aria-label="Wallpapers (examples)"></div>
+          </div>
+          <div class="wpx-legend" id="wpx-legend">
+            <span><kbd>tap</kbd> set all</span><span><kbd>corner</kbd> one screen</span><span><kbd>hold</kbd> delete</span>
+          </div>
+          <p class="wpx-set" id="wpx-set" hidden></p>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="weather" inert aria-hidden="true">
+        <div class="surf__in">
+          <header class="s-head">
+            <span class="jp" aria-hidden="true">天</span>
+            <b class="s-title">WEATHER</b>
+            <span class="grow"></span>
+            <button type="button" class="wx-city" id="wx-city" title="Change the town">Example Town</button>
+            <input type="text" class="wx-city-in" id="wx-city-in" hidden maxlength="40" placeholder="town" aria-label="Town" autocomplete="off" spellcheck="false" />
+          </header>
+          <div id="wx-body"></div>
+          <p class="wx-note">Example forecast. Type a town: the same name always gives the same numbers.</p>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="usage" inert aria-hidden="true">
+        <div class="surf__in">
+          <header class="s-head">
+            <span class="jp" aria-hidden="true">量</span>
+            <b class="s-title">USAGE</b>
+            <span class="grow"></span>
+            <span class="faint u-upd">updated 2m ago</span>
+          </header>
+          <div class="u-cards" id="u-cards"></div>
+          <label class="u-load">
+            <span class="faint">Load</span>
+            <input type="range" id="u-load" min="0" max="45" step="1" value="0" aria-label="Add load to the example providers" />
+            <span class="faint" id="u-load-v">Example week</span>
+          </label>
+          <div class="u-tip" id="u-tip" hidden role="status"><b></b><span></span></div>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="inbox" inert aria-hidden="true">
+        <div class="surf__in">
+          <header class="s-head">
+            <span class="jp" aria-hidden="true">報</span>
+            <b class="s-title">INBOX</b>
+            <span class="grow"></span>
+            <span class="n-new" id="n-new" hidden><i class="n-ember" aria-hidden="true"></i><span id="n-new-t">0 NEW</span></span>
+            <button type="button" class="n-clear" id="n-clear"><span class="jp" aria-hidden="true">払</span>CLEAR</button>
+            <button type="button" class="n-dnd" id="n-dnd" aria-pressed="false" title="Do not disturb" aria-label="Do not disturb">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path class="slash" d="M3 3l18 18"/></svg>
+            </button>
+          </header>
+          <ul class="n-list" id="n-list"></ul>
+          <div class="n-empty" id="n-empty" hidden><span class="jp" aria-hidden="true">静</span><p>SILENCE</p></div>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="toast" inert aria-hidden="true">
+        <div class="surf__in"><div class="t-body" id="t-body"></div></div>
+      </div>
+
+      <div class="surf" data-surf="hover" inert aria-hidden="true">
+        <div class="surf__in hv">
+          <div class="hv-row" id="hv-row">
+            <div id="ws-hover" role="group" aria-label="Workspaces. Choose one."></div>
+            <i class="hv-hair" aria-hidden="true"></i>
+            <button type="button" class="hv-clock" data-surface="calendar" aria-label="Open the calendar"><b id="hv-time">09:41</b><span id="hv-date">Thu 17 Dec</span></button>
+            <i class="hv-hair" aria-hidden="true"></i>
+            <button type="button" class="hv-wx" id="hv-wx" data-surface="weather" aria-label="Open the weather"></button>
+            <button type="button" class="hv-rings" id="hv-rings" data-surface="usage" aria-label="Open the usage"></button>
+            <i class="hv-hair" aria-hidden="true"></i>
+            <nav class="hv-icons" aria-label="Surfaces">
+            <button type="button" class="hv-ico" data-surface="wifi" aria-label="Wi-Fi" title="Wi-Fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></button>
+            <button type="button" class="hv-ico" data-surface="bt" aria-label="Bluetooth" title="Bluetooth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></button>
+            <button type="button" class="hv-ico" data-surface="sound" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+            <button type="button" class="hv-ico" data-surface="display" aria-label="Display" title="Display"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+            <button type="button" class="hv-ico" data-surface="system" aria-label="System" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg></button>
+            <button type="button" class="hv-ico" data-surface="recorder" aria-label="Record" title="Record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></button>
+            <button type="button" class="hv-ico" data-surface="wallpaper" aria-label="Wallpaper" title="Wallpaper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></button>
+            <button type="button" class="hv-ico" data-surface="clipboard" aria-label="Clipboard" title="Clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></button>
+            <button type="button" class="hv-ico" data-surface="launcher" aria-label="Launcher" title="Launcher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4M2 8h20M6 4v4"/></svg></button>
+            <button type="button" class="hv-ico" data-surface="appearance" aria-label="Appearance" title="Appearance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.7 1.7-1.6 0-.4-.2-.8-.5-1.1-.3-.3-.5-.7-.5-1.1 0-.9.7-1.7 1.7-1.7H16c3.1 0 5.5-2.5 5.5-5.5C21.5 6 17.2 2 12 2z"/></svg></button>
+            <button type="button" class="hv-ico" data-surface="inbox" aria-label="Inbox" title="Inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+            </nav>
+            <button type="button" class="hv-bat" id="hv-bat" data-surface="battery" aria-label="Open the battery"></button>
+            <button type="button" class="hv-ico" data-surface="power" aria-label="Power" title="Power"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="osd" inert aria-hidden="true">
+        <div class="surf__in osd"><div id="ws-osd" aria-hidden="true"></div></div>
+      </div>
+
+      <div class="surf" data-surf="wifi" inert aria-hidden="true">
+        <div class="surf__in wf">
+          <header class="s-head"><span class="jp" aria-hidden="true">波</span><b class="s-title">WIFI</b><span class="wf-cur" id="wf-cur"></span><span class="grow"></span>
+            <button type="button" class="wf-ib" aria-label="Share the network by QR code" title="QR code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M20 20h.01M17 20v-3"/></svg></button>
+            <button type="button" class="wf-ib" aria-label="Speed test" title="Speed test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg></button>
+            <button type="button" class="wf-ib" id="wf-refresh" aria-label="Scan again" title="Scan again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+            <button type="button" class="toggle" id="wf-sw" role="switch" aria-checked="true" aria-label="Wi-Fi"></button>
+          </header>
+          <div id="wf-body">
+            <div class="wf-grid">
+              <p><span>Ping</span><b id="wf-ping">24 ms</b></p><p><span>Packet Loss</span><b id="wf-loss">0%</b></p>
+              <p><span>Receiving</span><b id="wf-rx">0 B/s</b></p><p><span>Sending</span><b id="wf-tx">0 B/s</b></p>
+              <p><span>Downloaded</span><b id="wf-dl">22.22 GB</b></p><p><span>Uploaded</span><b id="wf-ul">3.11 GB</b></p>
+              <p><span>IP Address</span><b id="wf-ipv">192.168.1.24</b></p><p><span>Gateway</span><b id="wf-gw">192.168.1.1</b></p>
+            </div>
+            <div class="wf-band"><b id="wf-band">WI-FI BAND: 5GHZ</b><span class="grow"></span><span class="wf-auto">AUTOMATIC</span><button type="button" class="toggle" id="wf-auto" role="switch" aria-checked="true" aria-label="Choose the band automatically"></button></div>
+            <p class="snd-h wf-h"><span>KNOWN NETWORKS</span></p>
+            <div id="wf-known"></div>
+            <p class="snd-h wf-h"><span>OTHER NETWORKS</span></p>
+            <div id="wf-other"></div>
+            <p class="wf-demo" id="wf-demo">Demo. The networks and the numbers are examples.</p>
+          </div>
+          <p class="wf-off" id="wf-note" hidden>Wi-Fi is off.</p>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="bt" inert aria-hidden="true">
+        <div class="surf__in bt2">
+          <header class="s-head"><span class="jp" aria-hidden="true">歯</span><b class="s-title">BLUETOOTH</b><span class="grow"></span><span class="bt2-state" id="bt2-state">Scanning...</span>
+            <button type="button" class="toggle" id="bt2-sw" role="switch" aria-checked="true" aria-label="Bluetooth"></button>
+          </header>
+          <div class="bt2-list" id="bt2-list"></div>
+          <p class="wf-off" id="bt2-off" hidden>Bluetooth is off.</p>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="power" inert aria-hidden="true">
+        <div class="surf__in pw">
+          <header class="s-head"><span class="jp" aria-hidden="true">電</span><b class="s-title">POWER</b></header>
+          <div class="pw-row" role="group" aria-label="Power actions. This is a demo. Nothing runs.">
+            <button type="button" class="pw-btn" data-act="Lock" aria-label="Lock" title="Lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+            <button type="button" class="pw-btn" data-act="Log out" aria-label="Log out" title="Log out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+            <i class="pw-sep" aria-hidden="true"></i>
+            <button type="button" class="pw-btn" data-act="Suspend" aria-label="Suspend" title="Suspend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button>
+            <button type="button" class="pw-btn" data-act="Restart" aria-label="Restart" title="Restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+            <button type="button" class="pw-btn" data-act="Shut down" aria-label="Shut down" title="Shut down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></button>
+          </div>
+          <p class="pw-note" id="pw-note" aria-live="polite">Demo. No button runs.</p>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="display" inert aria-hidden="true">
+        <div class="surf__in ds">
+          <header class="s-head"><span class="jp" aria-hidden="true">画</span><b class="s-title">DISPLAY</b><span class="grow"></span><button type="button" class="s-back" data-surface="appearance" aria-label="Open Appearance" title="Appearance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></header>
+          <div class="snd-line ds-line"><span class="rec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="snd-name ds-name">Brightness</span><input type="range" id="ds-bright" min="10" max="100" value="100" aria-label="Brightness" /><span class="snd-pct" id="ds-bright-pct"></span></div>
+          <p class="snd-h ds-h"><span>COLOUR</span></p>
+          <div class="snd-line ds-line"><span class="rec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7s6 6.1 6 10.3a6 6 0 0 1-12 0c0-4.2 6-10.3 6-10.3z"/></svg></span><span class="snd-name ds-name">Vibrance</span><input type="range" id="ds-vib" min="0" max="100" value="50" aria-label="Colour vibrance" /><span class="snd-pct" id="ds-vib-pct"></span></div>
+          <p class="snd-h ds-h"><span>RESOLUTION SCALE</span></p>
+          <div class="seg ds-scale" id="ds-scale" role="radiogroup" aria-label="Resolution scale"></div>
+          <div class="ds-faces">
+            <button type="button" class="ds-face" id="ds-night" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg><span>Night light</span></button>
+            <button type="button" class="ds-face" id="ds-awake" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v2M10 2v2M14 2v2"/></svg><span>Keep awake</span></button>
+          </div>
+          <p class="snd-h ds-h"><span>DISPLAYS</span></p>
+          <div class="snd-list" id="ds-list" role="radiogroup" aria-label="Displays"></div>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="system" inert aria-hidden="true">
+        <div class="surf__in sy">
+          <header class="s-head"><span class="jp" aria-hidden="true">系</span><b class="s-title">SYSTEM</b><span class="grow"></span><b class="sy-up" id="sy-up">UP 3D 14:43</b></header>
+          <div class="gauges" role="group" aria-label="Processor, graphics and memory use (examples)">
+            <div class="gauge" id="sy-cpu">
+              <svg viewBox="0 0 100 100" aria-hidden="true"><path class="g-track" d="M 21.7 78.3 A 40 40 0 1 1 78.3 78.3" pathLength="100" stroke-dasharray="75 100"/><path class="g-val" d="M 21.7 78.3 A 40 40 0 1 1 78.3 78.3" pathLength="100" stroke-dasharray="0 100"/></svg>
+              <p class="g-t"><b id="sy-cpu-v">0</b><i>%</i></p>
+              <p class="g-l">CPU</p>
+              <p class="g-a" id="sy-cpu-a"></p>
+            </div>
+            <div class="gauge" id="sy-gpu">
+              <svg viewBox="0 0 100 100" aria-hidden="true"><path class="g-track" d="M 21.7 78.3 A 40 40 0 1 1 78.3 78.3" pathLength="100" stroke-dasharray="75 100"/><path class="g-val" d="M 21.7 78.3 A 40 40 0 1 1 78.3 78.3" pathLength="100" stroke-dasharray="0 100"/></svg>
+              <p class="g-t"><b id="sy-gpu-v">0</b><i>%</i></p>
+              <p class="g-l">GPU</p>
+              <p class="g-a" id="sy-gpu-a"></p>
+            </div>
+            <div class="gauge" id="sy-mem">
+              <svg viewBox="0 0 100 100" aria-hidden="true"><path class="g-track" d="M 21.7 78.3 A 40 40 0 1 1 78.3 78.3" pathLength="100" stroke-dasharray="75 100"/><path class="g-val" d="M 21.7 78.3 A 40 40 0 1 1 78.3 78.3" pathLength="100" stroke-dasharray="0 100"/></svg>
+              <p class="g-t"><b id="sy-mem-v">0</b></p>
+              <p class="g-l">MEM</p>
+              <p class="g-a" id="sy-mem-a"></p>
+            </div>
+          </div>
+          <div class="sy-row">
+            <p><span class="bt-k">NET · MB/S</span><b><span class="dn">↓<span id="sy-down">0.0</span></span> <span class="upc">↑<span id="sy-upl">0.0</span></span></b></p>
+            <p><span class="bt-k">DISK · %</span><b id="sy-disk">42</b></p>
+            <p><span class="bt-k">SWAP · GB</span><b id="sy-swap">0</b></p>
+            <p><span class="bt-k">VRAM · GB</span><b id="sy-vram">0</b></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="battery" inert aria-hidden="true">
+        <div class="surf__in bt">
+          <header class="s-head"><span class="jp" aria-hidden="true">蓄</span><b class="s-title">BATTERY</b><span class="grow"></span><b class="bt-status" id="bt-status">DISCHARGING</b></header>
+          <p class="bt-pct" id="bt-pct">72%</p>
+          <p class="bt-left" id="bt-left"></p>
+          <div class="bt-line" id="bt-line" aria-hidden="true"><i></i></div>
+          <p class="bt-row"><span class="bt-k">RATE</span><b id="bt-rate"></b></p>
+          <p class="bt-row bt-row--h"><span class="bt-k">HEALTH</span><b class="bt-acc" id="bt-health"></b></p>
+          <div class="bt-hbar" id="bt-health-bar" aria-hidden="true"><i></i></div>
+          <p class="bt-energy" id="bt-energy"></p>
+          <div class="bt-demo">
+            <span class="bt-k">DEMO</span>
+            <div class="seg seg--sm" id="bt-seg" role="radiogroup" aria-label="Demo state of the battery">
+              <button type="button" role="radio" data-state="discharging" aria-checked="true">Discharging</button>
+              <button type="button" role="radio" data-state="charging" aria-checked="false">Charging</button>
+            </div>
+            <input type="range" id="bt-level" min="1" max="100" value="72" aria-label="Demo charge level" />
+          </div>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="media" inert aria-hidden="true">
+        <div class="surf__in med">
+          <div class="med-art" id="md-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <div class="med-body">
+            <b class="med-title" id="md-title">Nothing playing</b>
+            <div class="med-row">
+              <p class="med-meta" id="md-meta"></p>
+              <div class="med-btns">
+                <button type="button" class="kj" id="md-prev" aria-label="Previous" disabled>前</button>
+                <button type="button" class="kj kj--mid" id="md-mid" aria-label="Play an example track">休</button>
+                <button type="button" class="kj" id="md-next" aria-label="Next" disabled>次</button>
+              </div>
+            </div>
+            <svg class="med-line" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true">
+              <path id="md-rest" d="" fill="none" stroke="var(--ghost)" stroke-width="2.4" stroke-linecap="round"/>
+              <path id="md-played" d="" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle id="md-dot" r="3" fill="var(--accent)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="recorder" inert aria-hidden="true">
+        <div class="surf__in rec">
+          <header class="s-head"><span class="jp" aria-hidden="true">録</span><b class="s-title">RECORD</b><span class="grow"></span><b class="rec-status" id="rec-status">IDLE</b></header>
+          <button type="button" class="rec-src" id="rec-src" aria-expanded="false" aria-controls="rec-src-list">
+            <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+            <span class="rec-src__t"><b id="rec-src-name">Screen recorder</b><small><i class="dot"></i><span id="rec-src-note">60 fps · High</span></small></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="rec-list" id="rec-src-list" role="radiogroup" aria-label="Source" hidden></div>
+          <button type="button" class="rec-go" id="rec-go"><i class="rec-disc"></i><b id="rec-go-text">Start recording</b><span class="grow"></span><small id="rec-go-hint">tap</small></button>
+          <div class="rec-sliders snd-sl">
+            <div class="snd-line"><span class="rec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span><span class="snd-name">Microphone</span><input type="range" id="rec-mic" min="0" max="100" value="27" aria-label="Microphone" /><span class="snd-pct" id="rec-mic-pct"></span></div>
+            <div class="snd-line"><span class="rec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span class="snd-name">Desktop</span><input type="range" id="rec-desk" min="0" max="100" value="100" aria-label="Desktop audio" /><span class="snd-pct" id="rec-desk-pct"></span></div>
+          </div>
+          <p class="rec-save"><span class="rec-k">SAVE TO</span><span class="rec-path">~/Videos/Recordings</span><span class="grow"></span><span class="rec-act">CHANGE</span><span class="rec-act">OPEN</span></p>
+          <p class="rec-rh"><span class="jp" aria-hidden="true">録</span><b id="rec-count">RECENT · 1</b><span class="grow"></span><button type="button" class="rec-clear" id="rec-clear"><span class="jp" aria-hidden="true">払</span>CLEAR</button></p>
+          <div class="rec-recent" id="rec-recent"></div>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="sound" inert aria-hidden="true">
+        <div class="surf__in">
+          <header class="s-head"><span class="jp" aria-hidden="true">調</span><b class="s-title">SOUND</b><span class="grow"></span><button type="button" class="s-back" data-surface="appearance" aria-label="Open Appearance" title="Appearance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></header>
+          <section class="snd" id="snd-out" aria-label="Output">
+            <p class="snd-h"><span>OUTPUT</span><span class="snd-tag" hidden></span></p>
+            <div class="snd-line"><button type="button" class="snd-mute"></button><span class="snd-name">Volume</span><input type="range" min="0" max="100" value="72" aria-label="Volume" /><span class="snd-pct"></span></div>
+            <div class="snd-list" role="radiogroup" aria-label="Output device"></div>
+          </section>
+          <section class="snd" id="snd-in" aria-label="Input">
+            <p class="snd-h"><span>INPUT</span><span class="snd-tag" hidden></span></p>
+            <div class="snd-line"><button type="button" class="snd-mute"></button><span class="snd-name">Mic</span><input type="range" min="0" max="100" value="27" aria-label="Mic" /><span class="snd-pct"></span></div>
+            <div class="snd-list" role="radiogroup" aria-label="Input device"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="appearance" inert aria-hidden="true">
+        <div class="surf__in">
+          <header class="s-head"><span class="jp" aria-hidden="true">相</span><b class="s-title">APPEARANCE</b></header>
+          <ul class="hub">
+            <li><button type="button" data-surface="pilllayout"><span class="jp">時</span><span class="hub__t"><b>Display</b><small>Pill layout · time · glyphs</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li>
+            <li><button type="button" data-surface="theme"><span class="jp">色</span><span class="hub__t"><b>Theme</b><small>Light, dark, dynamic or manual</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li>
+            <li><button type="button" data-surface="font"><span class="jp">字</span><span class="hub__t"><b>Font</b><small>UI family and fallback</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li>
+            <li><button type="button" data-surface="interface"><span class="jp">面</span><span class="hub__t"><b>Interface</b><small>Scale, motion, auto-hide</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li>
+            <li><button type="button" data-surface="update"><span class="jp">更</span><span class="hub__t"><b>Update</b><small>Pull latest from GitHub</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="pilllayout" inert aria-hidden="true">
+        <div class="surf__in">
+          <header class="s-head"><span class="jp" aria-hidden="true">時</span><b class="s-title">DISPLAY</b><span class="grow"></span><button type="button" class="s-back" data-surface="appearance" aria-label="Back to Appearance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></header>
+          <div class="row pl-row"><svg class="row__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="row__name">Main display</span><span class="grow"></span>
+            <div class="seg seg--sm" id="pl-main" role="radiogroup" aria-label="Main display">
+              <button type="button" role="radio" data-v="minimal" aria-checked="false">Minimal</button>
+              <button type="button" role="radio" data-v="classic" aria-checked="false">Classic</button>
+              <button type="button" role="radio" data-v="system" aria-checked="false">System</button>
+              <button type="button" role="radio" data-v="strip" aria-checked="true">Strip</button>
+            </div>
+          </div>
+          <div class="row pl-row"><svg class="row__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="row__name">Time format</span><span class="grow"></span>
+            <div class="seg seg--sm" id="pl-fmt" role="radiogroup" aria-label="Time format">
+              <button type="button" role="radio" data-v="24" aria-checked="true">24H</button>
+              <button type="button" role="radio" data-v="12" aria-checked="false">12H</button>
+            </div>
+          </div>
+          <div class="row pl-row"><svg class="row__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 1M9 2h6M12 2v3M19 5l1.5 1.5"/></svg><span class="row__name">Clock seconds</span><span class="grow"></span><button type="button" class="toggle" id="pl-sec" role="switch" aria-checked="true" aria-label="Clock seconds"></button></div>
+          <div class="row pl-row"><svg class="row__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg><span class="row__name">Japanese glyphs</span><span class="grow"></span><button type="button" class="toggle" id="pl-jp" role="switch" aria-checked="true" aria-label="Japanese glyphs"></button></div>
+          <div class="row pl-row"><svg class="row__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="row__name">Music visualizer</span><span class="grow"></span><button type="button" class="toggle" id="pl-vis" role="switch" aria-checked="true" aria-label="Music visualizer"></button></div>
+          <p class="pl-note">Demo. Time format, seconds and glyphs change this page. The other options only change their state.</p>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="font" inert aria-hidden="true">
+        <div class="surf__in">
+          <header class="s-head"><span class="jp" aria-hidden="true">字</span><b class="s-title">FONT</b><span class="grow"></span><button type="button" class="s-back" data-surface="appearance" aria-label="Back to Appearance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></header>
+          <label class="search fn-search">
+            <span class="jp" aria-hidden="true">探</span>
+            <input id="fn-input" type="text" placeholder="search fonts" autocomplete="off" spellcheck="false" aria-label="Search fonts" />
+          </label>
+          <ul class="fn-list" id="fn-list" aria-label="Fonts (examples)"></ul>
+          <p class="l-empty" id="fn-empty" hidden>No matches</p>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="update" inert aria-hidden="true">
+        <div class="surf__in">
+          <header class="s-head"><span class="jp" aria-hidden="true">更</span><b class="s-title">UPDATE</b><span class="grow"></span><button type="button" class="s-back" data-surface="appearance" aria-label="Back to Appearance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></header>
+          <button type="button" class="up-row" id="up-check"><span id="up-label">Check for updates</span><span class="up-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg></span></button>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="theme" inert aria-hidden="true">
+        <div class="surf__in">
+          <header class="s-head"><span class="jp" aria-hidden="true">色</span><b class="s-title">THEME</b><span class="grow"></span><button type="button" class="s-back" data-surface="appearance" aria-label="Back to Appearance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></header>
+          <div class="row">
+            <svg class="row__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.7 1.7-1.6 0-.4-.2-.8-.5-1.1-.3-.3-.5-.7-.5-1.1 0-.9.7-1.7 1.7-1.7H16c3.1 0 5.5-2.5 5.5-5.5C21.5 6 17.2 2 12 2z"/></svg>
+            <span class="row__name">Theme</span>
+            <span class="grow"></span>
+            <div class="seg" id="seg-mode" role="radiogroup" aria-label="Theme">
+              <button type="button" role="radio" data-mode="light" aria-checked="false">Light</button>
+              <button type="button" role="radio" data-mode="dark" aria-checked="true">Dark</button>
+              <button type="button" role="radio" data-mode="dynamic" aria-checked="false">Dynamic</button>
+              <button type="button" role="radio" data-mode="manual" aria-checked="false">Manual</button>
+            </div>
+          </div>
+
+          <div class="fold" id="fold-manual" hidden>
+            <input class="hue" id="hue" type="range" min="0" max="359" value="24" aria-label="Accent hue" />
+            <div class="manual-line">
+              <i class="swatch" id="swatch"></i>
+              <span class="manual-txt"><b>Accent hue</b><small class="faint" id="hex-caption">#c0442b · dark</small></span>
+              <span class="grow"></span>
+              <div class="seg seg--sm" id="seg-tone" role="radiogroup" aria-label="Dark or light">
+                <button type="button" role="radio" data-tone="dark" aria-checked="true">Dark</button>
+                <button type="button" role="radio" data-tone="light" aria-checked="false">Light</button>
+              </div>
+            </div>
+            <label class="hexline"><span class="faint">#</span><input id="hex-in" type="text" maxlength="7" placeholder="c0442b" autocomplete="off" spellcheck="false" aria-label="Accent colour as a hex value" /></label>
+          </div>
+
+          <div class="row row--link">
+            <svg class="row__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+            <span class="row__name">Wallpaper folder</span>
+            <span class="grow"></span>
+            <button type="button" class="s-back" data-surface="wallpaper" aria-label="Open the wallpapers" title="Open the wallpapers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="surf" data-surf="interface" inert aria-hidden="true">
+        <div class="surf__in">
+          <header class="s-head"><span class="jp" aria-hidden="true">面</span><b class="s-title">INTERFACE</b><span class="grow"></span><button type="button" class="s-back" data-surface="appearance" aria-label="Back to Appearance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></header>
+          <div class="row">
+            <span class="row__name">UI scale</span>
+            <span class="grow"></span>
+            <div class="seg seg--sm" id="seg-scale" role="radiogroup" aria-label="UI scale">
+              <button type="button" role="radio" data-scale="0.9" aria-checked="false">90%</button>
+              <button type="button" role="radio" data-scale="1" aria-checked="true">100%</button>
+              <button type="button" role="radio" data-scale="1.1" aria-checked="false">110%</button>
+              <button type="button" role="radio" data-scale="1.25" aria-checked="false">125%</button>
+            </div>
+          </div>
+          <div class="row"><span class="row__name">Reduce motion</span><span class="grow"></span><button type="button" class="toggle" id="tg-motion" role="switch" aria-checked="false" aria-label="Reduce motion"></button></div>
+          <div class="row"><span class="row__name">Auto hide</span><span class="grow"></span><button type="button" class="toggle" id="tg-hide" role="switch" aria-checked="false" aria-label="Auto hide"></button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="keys" role="group" aria-label="Demo controls">
+    <button type="button" class="key key--act" id="switch-ws"><kbd>→</kbd> Switch workspace</button>
+    <button type="button" class="key key--act" id="send-note"><kbd>S</kbd> Send a notification <span class="badge" data-badge="inbox">3</span></button>
+  </div>
+  <p class="demo__hint">Hover the pill to open the menu. Touch: tap the bar. Keys: C L W E U N V R M B Y D P F K X H T.</p>
+  <p class="demo__note">Interactive demo. It recreates the Fukushima interface. The events and the values are examples.</p>
+</section>
+
+<style is:global>
+  .demo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .fk {
+    --s: 1.8;
+    --u: calc(var(--s) * 1px);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    font-family: var(--font);
+    color: var(--cream);
+  }
+
+  .fk .pill {
+    --w: 317;
+    --h: 37;
+    position: relative;
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+    overflow: hidden;
+    background: linear-gradient(var(--card-top), var(--card-bot));
+    border: calc(1 * var(--u)) solid var(--border);
+    border-top: 0;
+    border-radius: 0 0 calc(16 * var(--u)) calc(16 * var(--u));
+    box-shadow: 0 calc(18 * var(--u)) calc(60 * var(--u)) rgba(0, 0, 0, 0.5), 0 0 calc(80 * var(--u)) color-mix(in srgb, var(--accent) 18%, transparent);
+    transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.7s, background 0.4s, border-color 0.4s;
+  }
+
+  /* The pill is away until the story brings it in. Without JavaScript it stays in view. */
+  .fk[data-away] .pill {
+    transform: translateY(-110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .fk[data-away] ~ .keys,
+  .fk[data-away] ~ .demo__hint,
+  .fk[data-away] ~ .demo__note {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .keys,
+  .demo__hint,
+  .demo__note {
+    transition: opacity 0.4s;
+  }
+
+  /* Bar */
+  .fk .bar {
+    position: absolute;
+    inset: 0 0 auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(11 * var(--u));
+    height: calc(36 * var(--u));
+    transition: opacity 0.25s;
+  }
+
+  .fk .pill[data-open]:not([data-open='']) .bar {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .fk .bar__day,
+  .fk .bar__kb,
+  .fk .bar__bat {
+    font-size: calc(11 * var(--u));
+    color: var(--dim);
+  }
+
+  .fk .bar__day { font-size: calc(12 * var(--u)); }
+
+  .fk .bar__time {
+    padding: 0;
+    font: inherit;
+    font-size: calc(15 * var(--u));
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--bright);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fk .bar__ws {
+    font-size: calc(11 * var(--u));
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .fk .bar__rings {
+    display: flex;
+    gap: calc(5 * var(--u));
+  }
+
+  .fk .bar__rings i {
+    width: calc(14 * var(--u));
+    height: calc(14 * var(--u));
+    border-radius: 50%;
+    background:
+      radial-gradient(farthest-side, var(--card-top) calc(100% - 2.2 * var(--u)), transparent calc(100% - 2.2 * var(--u))),
+      conic-gradient(var(--accent) calc(var(--p) * 1turn), var(--ghost) 0);
+  }
+
+  /* Surfaces */
+  .fk .surf {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .fk .surf.on {
+    opacity: 1;
+    transition: opacity 0.3s 0.15s;
+  }
+
+  .fk .surf__in {
+    padding: calc(10 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u));
+  }
+
+  .fk .s-head {
+    display: flex;
+    align-items: center;
+    gap: calc(8 * var(--u));
+    height: calc(34 * var(--u));
+    padding-bottom: calc(2 * var(--u));
+    border-bottom: calc(1 * var(--u)) solid var(--border);
+  }
+
+  .fk .s-head .jp {
+    font-family: var(--font-jp);
+    font-size: calc(17 * var(--u));
+    color: var(--icon-dim);
+  }
+
+  .fk .s-title {
+    font-size: calc(11 * var(--u));
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--dim);
+  }
+
+  .fk .grow { flex: 1; }
+  .fk .faint { color: var(--faint); }
+
+  .fk .ib {
+    display: grid;
+    place-items: center;
+    width: calc(24 * var(--u));
+    height: calc(24 * var(--u));
+    padding: 0;
+    color: var(--icon-dim);
+    background: none;
+    border: 0;
+    border-radius: calc(8 * var(--u));
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .fk .ib svg { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
+  .fk .ib:hover { color: var(--bright); background: color-mix(in srgb, var(--cream) 10%, transparent); }
+  .fk .ib[aria-pressed='true'] { color: var(--accent); }
+
+  /* Calendar */
+  .fk .cal-dow,
+  .fk .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 0 calc(10 * var(--u));
+  }
+
+  .fk .cal-dow {
+    padding-top: calc(8 * var(--u));
+    font-size: calc(9.5 * var(--u));
+    font-weight: 600;
+    text-align: center;
+    color: var(--faint);
+  }
+
+  .fk .day {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: calc(26 * var(--u));
+    padding: 0;
+    font: inherit;
+    font-size: calc(12 * var(--u));
+    font-weight: 500;
+    color: var(--accent);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .fk .day--out { color: var(--faint); opacity: 0.55; cursor: default; }
+  .fk .day--sel { color: var(--bright); }
+
+  .fk .day--sel::after {
+    content: '';
+    position: absolute;
+    inset: calc(2 * var(--u)) calc(4 * var(--u));
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    border-radius: calc(9 * var(--u));
+    z-index: -1;
+  }
+
+  .fk .day--today::before {
+    content: '';
+    position: absolute;
+    width: calc(30 * var(--u));
+    height: calc(30 * var(--u));
+    border-radius: 50%;
+    background:
+      radial-gradient(farthest-side, transparent calc(100% - 2 * var(--u)), #000 calc(100% - 2 * var(--u))),
+      conic-gradient(var(--accent) calc(var(--p, 0.4) * 1turn), color-mix(in srgb, var(--accent) 25%, transparent) 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.2 * var(--u)), #000 calc(100% - 2.2 * var(--u)));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2.2 * var(--u)), #000 calc(100% - 2.2 * var(--u)));
+  }
+
+  .fk .day i {
+    position: absolute;
+    bottom: calc(1.5 * var(--u));
+    width: calc(3 * var(--u));
+    height: calc(3 * var(--u));
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .fk .day i.l { background: var(--dim); transform: translateX(calc(5 * var(--u))); }
+  .fk .day i.g.both { transform: translateX(calc(-5 * var(--u))); }
+
+  .fk .agenda {
+    margin: 0;
+    padding: calc(4 * var(--u)) calc(4 * var(--u)) 0;
+    list-style: none;
+  }
+
+  .fk .agenda:empty { display: none; }
+
+  .fk .agenda li {
+    display: flex;
+    align-items: baseline;
+    gap: calc(8 * var(--u));
+    padding: calc(5 * var(--u)) 0;
+    font-size: calc(11.5 * var(--u));
+    color: var(--cream);
+    border-top: calc(1 * var(--u)) solid var(--border);
+  }
+
+  .fk .agenda time { width: calc(34 * var(--u)); color: var(--dim); font-variant-numeric: tabular-nums; }
+  .fk .agenda em { margin-left: auto; font-style: normal; font-size: calc(9.5 * var(--u)); color: var(--faint); }
+
+  /* Theme surface */
+  .fk .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(10 * var(--u));
+    padding: calc(12 * var(--u)) 0 calc(4 * var(--u));
+  }
+
+  .fk .row__name {
+    margin: 0;
+    font-size: calc(12 * var(--u));
+    color: var(--subtle);
+  }
+
+  .fk .seg {
+    display: flex;
+    padding: calc(2 * var(--u));
+    background: var(--tile);
+    border: calc(1 * var(--u)) solid var(--border);
+    border-radius: calc(10 * var(--u));
+  }
+
+  .fk .seg button {
+    padding: calc(5 * var(--u)) calc(9 * var(--u));
+    font: inherit;
+    font-size: calc(11 * var(--u));
+    font-weight: 500;
+    color: var(--dim);
+    background: none;
+    border: 0;
+    border-radius: calc(8 * var(--u));
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .fk .seg button[aria-checked='true'] {
+    color: var(--bright);
+    background: color-mix(in srgb, var(--accent) 28%, var(--ghost));
+  }
+
+  .fk .seg--sm button { padding: calc(3 * var(--u)) calc(8 * var(--u)); font-size: calc(10 * var(--u)); }
+
+  .fk .fold { padding-top: calc(10 * var(--u)); }
+  .fk .fold[hidden] { display: none; }
+
+  .fk .hue {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: calc(14 * var(--u));
+    margin: calc(8 * var(--u)) 0 0;
+    background: linear-gradient(90deg, hsl(0 70% 50%), hsl(60 70% 50%), hsl(120 70% 50%), hsl(180 70% 50%), hsl(240 70% 50%), hsl(300 70% 50%), hsl(360 70% 50%));
+    border-radius: calc(7 * var(--u));
+    cursor: pointer;
+  }
+
+  .fk .hue::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: calc(8 * var(--u));
+    height: calc(20 * var(--u));
+    background: #fff;
+    border: calc(1.5 * var(--u)) solid rgba(0, 0, 0, 0.5);
+    border-radius: calc(4 * var(--u));
+  }
+
+  .fk .hue::-moz-range-thumb {
+    width: calc(8 * var(--u));
+    height: calc(20 * var(--u));
+    background: #fff;
+    border: calc(1.5 * var(--u)) solid rgba(0, 0, 0, 0.5);
+    border-radius: calc(4 * var(--u));
+  }
+
+  .fk .manual-line {
+    display: flex;
+    align-items: center;
+    gap: calc(8 * var(--u));
+    margin-top: calc(12 * var(--u));
+    font-size: calc(11 * var(--u));
+  }
+
+  .fk .swatch {
+    width: calc(16 * var(--u));
+    height: calc(16 * var(--u));
+    border-radius: 50%;
+    background: var(--accent);
+    border: calc(1 * var(--u)) solid var(--border);
+  }
+
+  /* Launcher */
+  .fk .surf[data-surf='launcher'] .surf__in { padding: calc(15 * var(--u)) calc(11 * var(--u)) calc(14 * var(--u)); }
+
+  .fk .search {
+    display: flex;
+    align-items: center;
+    gap: calc(8 * var(--u));
+    height: calc(34 * var(--u));
+    padding: 0 calc(10 * var(--u));
+    background: var(--tile);
+    border: calc(1 * var(--u)) solid var(--border);
+    border-radius: calc(11 * var(--u));
+  }
+
+  .fk .search .jp { font-family: var(--font-jp); font-size: calc(15 * var(--u)); color: var(--icon-dim); }
+
+  .fk .search input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    font: inherit;
+    font-size: calc(13 * var(--u));
+    color: var(--bright);
+    background: none;
+    border: 0;
+    outline: 0;
+    caret-color: var(--accent);
+  }
+
+  .fk .search input::placeholder { color: var(--faint); }
+  .fk .search .count { font-size: calc(10.5 * var(--u)); color: var(--faint); font-variant-numeric: tabular-nums; }
+  .fk .search:focus-within { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+
+  .fk .l-list {
+    --rows: 6;
+    max-height: calc(264 * var(--u));
+    height: calc(var(--rows) * 44 * var(--u));
+    margin: calc(8 * var(--u)) 0 0;
+    padding: 0;
+    list-style: none;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .fk .l-list::-webkit-scrollbar { display: none; }
+
+  .fk .l-row {
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    height: calc(44 * var(--u));
+    padding: 0 calc(10 * var(--u));
+    border-radius: calc(10 * var(--u));
+    cursor: pointer;
+  }
+
+  .fk .l-row.on { background: color-mix(in srgb, var(--cream) 9%, transparent); }
+
+  .fk .l-ico {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: calc(28 * var(--u));
+    height: calc(28 * var(--u));
+    font-style: normal;
+    font-size: calc(13 * var(--u));
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, hsl(var(--h) 70% 62%), hsl(calc(var(--h) + 24) 65% 42%));
+    border-radius: calc(8 * var(--u));
+  }
+
+  .fk .l-txt { display: grid; flex: 1; min-width: 0; gap: calc(1 * var(--u)); }
+  .fk .l-txt b { font-size: calc(13 * var(--u)); font-weight: 500; color: var(--cream); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fk .l-txt small { font-size: calc(10.5 * var(--u)); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fk .l-row.on .l-txt small { color: var(--dim); }
+
+  .fk .l-row kbd {
+    font-family: inherit;
+    font-size: calc(12 * var(--u));
+    color: var(--dim);
+    opacity: 0;
+  }
+
+  .fk .l-row.on kbd { opacity: 1; }
+
+  .fk .l-calc {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(44 * var(--u));
+    margin-top: calc(8 * var(--u));
+    padding: 0 calc(12 * var(--u));
+    font-size: calc(18 * var(--u));
+    color: var(--bright);
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    border-radius: calc(10 * var(--u));
+  }
+
+  .fk .l-calc .faint { font-size: calc(11 * var(--u)); }
+  .fk .l-calc[hidden],
+  .fk .l-empty[hidden],
+  .fk .l-hint[hidden] { display: none; }
+
+  .fk .l-empty,
+  .fk .l-hint {
+    margin: calc(10 * var(--u)) 0 0;
+    font-size: calc(10.5 * var(--u));
+    text-align: center;
+    color: var(--faint);
+  }
+
+  .fk .l-empty { padding: calc(30 * var(--u)) 0; font-size: calc(12 * var(--u)); }
+
+  /* Wallpaper strip */
+  .fk .strip {
+    position: relative;
+    height: calc(124 * var(--u));
+    margin-top: calc(6 * var(--u));
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  .fk .thumb {
+    --x: 0;
+    --sc: 1;
+    --op: 1;
+    --sat: 1;
+    position: absolute;
+    top: calc(8 * var(--u));
+    left: 50%;
+    width: calc(190 * var(--u));
+    height: calc(107 * var(--u));
+    margin-left: calc(-95 * var(--u));
+    padding: 0;
+    background-size: cover;
+    border: calc(1 * var(--u)) solid color-mix(in srgb, var(--cream) 20%, transparent);
+    border-radius: calc(11 * var(--u));
+    cursor: pointer;
+    opacity: var(--op);
+    filter: saturate(var(--sat));
+    transform: translateX(calc(var(--x) * var(--u))) scale(var(--sc));
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s, filter 0.4s;
+  }
+
+  .fk .thumb.is-focus { border-color: color-mix(in srgb, var(--cream) 60%, transparent); box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, 0.4); }
+
+  .fk .thumb .tick {
+    position: absolute;
+    top: calc(7 * var(--u));
+    left: calc(7 * var(--u));
+    display: none;
+    place-items: center;
+    width: calc(18 * var(--u));
+    height: calc(18 * var(--u));
+    color: #fff;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .fk .thumb.is-applied .tick { display: grid; }
+  .fk .thumb .tick svg { width: calc(11 * var(--u)); height: calc(11 * var(--u)); }
+
+  .fk .strip-cap {
+    display: flex;
+    align-items: baseline;
+    gap: calc(8 * var(--u));
+    margin: calc(4 * var(--u)) calc(4 * var(--u)) 0;
+    font-size: calc(11.5 * var(--u));
+  }
+
+  .fk .strip-cap b { font-weight: 600; color: var(--cream); }
+
+
+  /* Weather */
+  .fk .surf[data-surf='weather'] .surf__in,
+  .fk .surf[data-surf='usage'] .surf__in { padding: calc(16 * var(--u)) calc(19 * var(--u)); }
+
+  .fk .wx-city {
+    padding: 0;
+    font: inherit;
+    font-size: calc(9.5 * var(--u));
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dim);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .fk .wx-city:hover { color: var(--subtle); }
+
+  .fk .wx-city-in {
+    width: calc(110 * var(--u));
+    padding: 0;
+    font: inherit;
+    font-size: calc(9.5 * var(--u));
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-align: right;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: none;
+    border: 0;
+    outline: 0;
+  }
+
+  .fk .wx-city[hidden],
+  .fk .wx-city-in[hidden] { display: none; }
+
+  .fk .wx-hero { display: flex; align-items: center; gap: calc(14 * var(--u)); padding-top: calc(15 * var(--u)); }
+
+  .fk .wx-temp {
+    font-size: calc(42 * var(--u));
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fk .wx-temp.hot { color: var(--flame-core); }
+  .fk .wx-now { display: grid; gap: calc(4 * var(--u)); }
+  .fk .wx-line { display: flex; align-items: center; gap: calc(7 * var(--u)); color: var(--cream); font-size: calc(13 * var(--u)); }
+  .fk .wx-line b { font-weight: 600; }
+  .fk .wx-line.sm { gap: calc(5 * var(--u)); color: var(--subtle); font-size: calc(11 * var(--u)); }
+  .fk .wx-ico { flex: none; width: calc(16 * var(--u)); height: calc(16 * var(--u)); color: var(--icon-dim); }
+  .fk .wx-ico.big { width: calc(22 * var(--u)); height: calc(22 * var(--u)); color: var(--flame-ink); }
+  .fk .wx-line.sm .wx-ico { width: calc(11 * var(--u)); height: calc(11 * var(--u)); color: var(--subtle); }
+
+  .fk .wx-h {
+    margin: calc(13 * var(--u)) 0 calc(4 * var(--u));
+    font-size: calc(9.5 * var(--u));
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--faint);
+  }
+
+  .fk .wx-list { margin: 0; padding: 0; list-style: none; }
+
+  .fk .wx-list li {
+    display: flex;
+    align-items: center;
+    gap: calc(8 * var(--u));
+    height: calc(24 * var(--u));
+    font-size: calc(11.5 * var(--u));
+    color: var(--cream);
+  }
+
+  .fk .wx-days li { height: calc(26 * var(--u)); }
+  .fk .wx-list .c1 { width: calc(36 * var(--u)); color: var(--subtle); font-variant-numeric: tabular-nums; }
+  .fk .wx-list .c2 { width: calc(36 * var(--u)); text-align: right; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .fk .wx-list .c3 { width: calc(36 * var(--u)); text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .fk .wx-w { color: var(--subtle); }
+  .fk .wx-rule { margin: calc(10 * var(--u)) 0 0; border: 0; border-top: calc(1 * var(--u)) solid var(--border); }
+  .fk .wx-note { margin: calc(10 * var(--u)) 0 0; font-size: calc(9.5 * var(--u)); color: var(--faint); text-align: center; }
+
+  /* Usage */
+  .fk .u-upd { font-size: calc(9.5 * var(--u)); font-weight: 600; }
+  .fk .u-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(14 * var(--u)); padding-top: calc(14 * var(--u)); }
+  .fk .u-card { display: grid; justify-items: center; gap: calc(6 * var(--u)); outline: 0; border-radius: calc(10 * var(--u)); }
+  .fk .u-card:focus-visible { box-shadow: 0 0 0 calc(2 * var(--u)) var(--accent); }
+  .fk .u-ringbox { position: relative; width: calc(70 * var(--u)); height: calc(70 * var(--u)); }
+  .fk .u-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .fk .u-ring circle { fill: none; }
+  .fk .u-ring .trk { stroke: var(--ghost); }
+  .fk .u-ring .arc { stroke-linecap: round; transition: stroke-dashoffset 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), stroke 0.3s; }
+  .fk .u-mid { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(13 * var(--u)); font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .fk .u-name { display: flex; align-items: center; gap: calc(6 * var(--u)); margin: 0; font-size: calc(11.5 * var(--u)); font-weight: 600; color: var(--cream); }
+  .fk .u-card.is-empty .u-name { color: var(--dim); }
+
+  .fk .u-mark {
+    display: grid;
+    place-items: center;
+    width: calc(13 * var(--u));
+    height: calc(13 * var(--u));
+    font-style: normal;
+    font-size: calc(8 * var(--u));
+    font-weight: 700;
+    color: #fff;
+    background: hsl(var(--h) 55% 48%);
+    border-radius: 50%;
+  }
+
+  .fk .u-card.is-empty .u-mark { background: var(--ghost); color: var(--dim); }
+  .fk .u-plan { margin: 0; font-size: calc(8.5 * var(--u)); font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--dim); }
+  .fk .u-line { display: flex; align-items: baseline; justify-content: center; gap: calc(6 * var(--u)); margin: 0; font-size: calc(10 * var(--u)); font-variant-numeric: tabular-nums; }
+  .fk .u-line[hidden] { display: none; }
+  .fk .u-line span { width: calc(16 * var(--u)); color: var(--subtle); font-weight: 600; }
+  .fk .u-line b { width: calc(30 * var(--u)); text-align: right; font-weight: 700; }
+  .fk .u-line em { width: calc(42 * var(--u)); text-align: right; font-style: normal; font-size: calc(9.5 * var(--u)); color: var(--faint); }
+  .fk .u-load { display: flex; align-items: center; gap: calc(10 * var(--u)); margin-top: calc(14 * var(--u)); font-size: calc(10 * var(--u)); }
+  .fk .u-load input { flex: 1; min-width: 0; accent-color: var(--accent); }
+  .fk .u-load #u-load-v { min-width: calc(66 * var(--u)); text-align: right; }
+
+  .fk .u-tip {
+    position: absolute;
+    z-index: 5;
+    padding: calc(7 * var(--u)) calc(10 * var(--u));
+    font-size: calc(10 * var(--u));
+    line-height: 1.5;
+    white-space: pre;
+    color: var(--cream);
+    background: var(--card-top);
+    border: calc(1 * var(--u)) solid var(--border);
+    border-radius: calc(9 * var(--u));
+    box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(0, 0, 0, 0.4);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .fk .u-tip[hidden] { display: none; }
+  .fk .u-tip b { display: block; font-weight: 600; }
+  .fk .u-tip span { color: var(--subtle); white-space: pre-wrap; display: block; max-width: calc(170 * var(--u)); }
+
+  /* Notifications */
+  .fk .surf[data-surf='inbox'] .surf__in { padding: calc(13 * var(--u)) calc(16 * var(--u)); }
+  .fk .surf[data-surf='toast'] .surf__in { padding: calc(14 * var(--u)) calc(16 * var(--u)); }
+
+  .fk .n-new { display: inline-flex; align-items: center; gap: calc(6 * var(--u)); margin-right: calc(10 * var(--u)); font-size: calc(9.5 * var(--u)); font-weight: 700; letter-spacing: 0.14em; color: var(--dim); }
+  .fk .n-new[hidden],
+  .fk .n-clear[hidden],
+  .fk .n-empty[hidden],
+  .fk .n-list[hidden] { display: none; }
+
+  .fk .n-ember {
+    display: inline-block;
+    flex: none;
+    width: calc(6 * var(--u));
+    height: calc(6 * var(--u));
+    background: var(--flame-ink);
+    border-radius: 50%;
+    box-shadow: 0 0 calc(6 * var(--u)) var(--flame-ink);
+    animation: ember 2.4s ease-in-out infinite;
+  }
+
+  @keyframes ember { 50% { opacity: 0.55; } }
+
+  .fk .n-clear {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(4 * var(--u));
+    margin-right: calc(8 * var(--u));
+    padding: 0;
+    font: inherit;
+    font-size: calc(9 * var(--u));
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: color-mix(in srgb, var(--verm) 80%, var(--dim));
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .fk .n-clear .jp { font-size: calc(9 * var(--u)); }
+  .fk .n-clear:hover { color: var(--flame-ink); }
+
+  .fk .n-dnd {
+    display: grid;
+    place-items: center;
+    width: calc(22 * var(--u));
+    height: calc(22 * var(--u));
+    padding: 0;
+    color: var(--dim);
+    background: none;
+    border: 0;
+    border-radius: calc(7 * var(--u));
+    cursor: pointer;
+  }
+
+  .fk .n-dnd svg { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
+  .fk .n-dnd .slash { display: none; }
+  .fk .n-dnd:hover { color: var(--cream); }
+  .fk .n-dnd[aria-pressed='true'] { color: var(--flame-ink); background: color-mix(in srgb, var(--flame-ink) 16%, transparent); }
+  .fk .n-dnd[aria-pressed='true'] .slash { display: block; }
+
+  .fk .n-list { margin: calc(4 * var(--u)) 0 0; padding: 0; list-style: none; max-height: calc(250 * var(--u)); overflow-y: auto; scrollbar-width: none; }
+  .fk .n-list::-webkit-scrollbar { display: none; }
+  .fk .n-group { margin-bottom: calc(6 * var(--u)); }
+
+  .fk .n-head {
+    display: flex;
+    align-items: center;
+    gap: calc(7 * var(--u));
+    height: calc(32 * var(--u));
+    padding: 0 calc(6 * var(--u));
+    border-radius: calc(9 * var(--u));
+    cursor: pointer;
+    outline: 0;
+  }
+
+  .fk .n-head:hover,
+  .fk .n-head:focus-visible { background: color-mix(in srgb, var(--cream) 7%, transparent); }
+
+  .fk .n-tile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: calc(20 * var(--u));
+    height: calc(20 * var(--u));
+    background: var(--tile);
+    border: calc(1 * var(--u)) solid var(--border);
+    border-radius: calc(7 * var(--u));
+  }
+
+  .fk .n-tile.big { width: calc(28 * var(--u)); height: calc(28 * var(--u)); border-radius: calc(9 * var(--u)); }
+
+  .fk .n-dia {
+    width: calc(7 * var(--u));
+    height: calc(7 * var(--u));
+    background: var(--verm);
+    border-radius: calc(2 * var(--u));
+    transform: rotate(45deg);
+  }
+
+  .fk .n-dia.crit { background: var(--flame-ink); }
+  .fk .n-dot { position: absolute; top: calc(-2 * var(--u)); right: calc(-2 * var(--u)); width: calc(6 * var(--u)); height: calc(6 * var(--u)); background: var(--verm); border-radius: 50%; }
+  .fk .n-app { max-width: calc(110 * var(--u)); font-size: calc(11 * var(--u)); font-weight: 600; color: var(--subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fk .n-n { font-size: calc(10 * var(--u)); color: var(--faint); }
+  .fk .n-prev { flex: 1; min-width: 0; font-size: calc(10.5 * var(--u)); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fk .n-chev { display: grid; color: var(--faint); transition: transform 0.2s; }
+  .fk .n-chev svg { width: calc(11 * var(--u)); height: calc(11 * var(--u)); }
+  .fk .n-group.open .n-chev { transform: rotate(90deg); }
+
+  .fk .n-x {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: calc(16 * var(--u));
+    height: calc(16 * var(--u));
+    padding: 0;
+    color: var(--dim);
+    background: none;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0;
+  }
+
+  .fk .n-x svg { width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
+  .fk .n-head:hover .n-x,
+  .fk .n-entry:hover .n-x,
+  .fk .n-x:focus-visible { opacity: 1; }
+  .fk .n-x:hover { color: var(--cream); }
+
+  .fk .n-entries { margin: calc(2 * var(--u)) 0 0; padding: 0 0 0 calc(27 * var(--u)); list-style: none; }
+
+  .fk .n-entry {
+    display: flex;
+    align-items: center;
+    gap: calc(7 * var(--u));
+    min-height: calc(26 * var(--u));
+    padding: 0 calc(6 * var(--u));
+    border-radius: calc(8 * var(--u));
+    font-size: calc(10.5 * var(--u));
+    color: var(--cream);
+  }
+
+  .fk .n-entry:hover { background: color-mix(in srgb, var(--cream) 6%, transparent); }
+  .fk .n-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fk .n-cnt { font-size: calc(9.5 * var(--u)); font-weight: 700; color: var(--subtle); }
+  .fk .n-age { font-size: calc(9.5 * var(--u)); color: var(--faint); font-variant-numeric: tabular-nums; }
+
+  .fk .n-empty { display: grid; justify-items: center; gap: calc(4 * var(--u)); padding: calc(34 * var(--u)) 0 calc(30 * var(--u)); }
+  .fk .n-empty .jp { font-size: calc(34 * var(--u)); color: var(--ghost); opacity: 0.8; }
+  .fk .n-empty p { margin: 0; font-size: calc(9.5 * var(--u)); font-weight: 600; letter-spacing: 0.2em; color: var(--faint); }
+
+  .fk .t-body { display: flex; gap: calc(10 * var(--u)); cursor: pointer; }
+  .fk .t-col { flex: 1; min-width: 0; display: grid; gap: calc(3 * var(--u)); align-content: start; }
+  .fk .t-col p { margin: 0; }
+  .fk .t-app { font-size: calc(8.5 * var(--u)); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+  .fk .t-sum { display: flex; align-items: center; gap: calc(7 * var(--u)); font-size: calc(11.5 * var(--u)); font-weight: 600; color: var(--cream); }
+  .fk .t-sum span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fk .t-text { font-size: calc(10.5 * var(--u)); color: var(--dim); }
+  .fk .t-acts { display: flex; gap: calc(6 * var(--u)); padding-top: calc(4 * var(--u)); }
+
+  .fk .t-acts .act {
+    height: calc(20 * var(--u));
+    padding: 0 calc(9 * var(--u));
+    font: inherit;
+    font-size: calc(9.5 * var(--u));
+    font-weight: 600;
+    color: var(--dim);
+    background: var(--tile);
+    border: calc(1 * var(--u)) solid var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .fk .t-acts .act.first { color: var(--flame-ink); }
+
+  .badge {
+    min-width: 17px;
+    padding: 1px 5px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-align: center;
+    color: #fff;
+    background: #c0442b;
+    border-radius: 999px;
+  }
+
+  .badge[hidden] { display: none; }
+  .key--act { border-style: dashed; }
+
+  /* Workspaces */
+  .fk .surf__in.hv,
+  .fk .surf__in.osd { display: flex; align-items: center; justify-content: center; height: calc(44 * var(--u)); padding: 0 calc(20 * var(--u)); }
+  .fk .surf__in.hv { gap: calc(20 * var(--u)); }
+  .fk .hv-hair { width: 1px; height: calc(22 * var(--u)); background: var(--border); }
+  .fk .hv-clock { display: grid; gap: calc(1 * var(--u)); justify-items: center; }
+  .fk .hv-clock b { font-size: calc(18 * var(--u)); font-weight: 600; color: var(--cream); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .fk .hv-clock span { font-size: calc(8.5 * var(--u)); letter-spacing: 0.04em; color: var(--dim); }
+  .fk .surf[data-surf='osd'] { pointer-events: none; }
+
+  .fk .ws { --rev: 0; position: relative; display: flex; gap: calc(8 * var(--u)); }
+
+  .fk .ws-slot {
+    --bump: 1;
+    display: grid;
+    place-items: center;
+    width: calc((5 + 10 * var(--rev)) * var(--bump) * var(--u));
+    height: calc(22 * var(--u));
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transition: width 0.15s ease;
+  }
+
+  .fk .ws-slot.on { width: calc((17 + 4 * var(--rev)) * var(--u)); }
+  .fk .ws-slot.urg { --bump: 1.7; }
+  .fk .ws-slot:focus-visible { outline: calc(2 * var(--u)) solid var(--accent); outline-offset: calc(2 * var(--u)); border-radius: 999px; }
+
+  .fk .ws-mark {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: calc(5 * var(--bump) * var(--u));
+    background: var(--cream);
+    border-radius: 999px;
+    opacity: calc(0.3 * (1 - var(--rev)));
+    transition: opacity 0.15s;
+  }
+
+  .fk .ws-slot:hover .ws-mark { opacity: calc(0.7 * (1 - var(--rev))); }
+  .fk .ws-slot.on .ws-mark { height: calc((5 + 16 * var(--rev)) * var(--u)); background: var(--accent); opacity: 1; }
+  .fk .ws.running .ws-slot.on .ws-mark { visibility: hidden; }
+  .fk .ws-slot.urg .ws-mark { background: var(--flame-tip); animation: urgent 1.4s ease-in-out infinite; }
+  @keyframes urgent { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+
+  .fk .ws-num {
+    grid-area: 1 / 1;
+    font-size: calc(11 * var(--u));
+    font-weight: 600;
+    color: var(--cream);
+    font-variant-numeric: tabular-nums;
+    opacity: calc(0.34 * var(--rev));
+    pointer-events: none;
+  }
+
+  .fk .ws-slot.on .ws-num { color: var(--bright); opacity: var(--rev); }
+  .fk .ws-slot.urg .ws-num { color: var(--flame-tip); opacity: calc(var(--rev) * 0.8); }
+
+  .fk .ws-liquid { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; display: none; }
+  .fk .ws.running .ws-liquid { display: block; }
+
+  /* Real-app layout: menu rows, hub, toggles */
+  .fk .s-back {
+    display: grid;
+    place-items: center;
+    width: calc(24 * var(--u));
+    height: calc(24 * var(--u));
+    padding: 0;
+    color: var(--dim);
+    background: none;
+    border: 0;
+    border-radius: calc(8 * var(--u));
+    cursor: pointer;
+  }
+
+  .fk .s-back:hover { color: var(--cream); background: color-mix(in srgb, var(--cream) 8%, transparent); }
+  .fk .s-back svg { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
+
+  .fk .row { padding: calc(11 * var(--u)) calc(4 * var(--u)); border-top: calc(1 * var(--u)) solid var(--border); }
+  .fk .s-head + .row { border-top: 0; }
+  .fk .row__name { font-size: calc(13 * var(--u)); color: var(--cream); }
+  .fk .row__ico { flex: none; width: calc(18 * var(--u)); height: calc(18 * var(--u)); color: var(--icon-dim); }
+  .fk .row--link .s-back { color: var(--icon-dim); }
+  .fk .fold { padding: calc(6 * var(--u)) calc(12 * var(--u)) calc(14 * var(--u)); }
+  .fk .manual-txt { display: grid; gap: calc(3 * var(--u)); }
+  .fk .manual-txt b { font-size: calc(12 * var(--u)); font-weight: 600; color: var(--cream); }
+  .fk .manual-txt small { font-size: calc(10.5 * var(--u)); }
+  .fk .swatch { width: calc(34 * var(--u)); height: calc(34 * var(--u)); border-radius: calc(9 * var(--u)); }
+  .fk .manual-line { margin-top: calc(14 * var(--u)); gap: calc(12 * var(--u)); }
+
+  .fk .hexline { display: flex; align-items: center; gap: calc(6 * var(--u)); margin-top: calc(12 * var(--u)); padding: 0 calc(12 * var(--u)) calc(3 * var(--u)); font-size: calc(14 * var(--u)); border-bottom: calc(1 * var(--u)) solid color-mix(in srgb, var(--faint) 30%, transparent); }
+  .fk .hexline input { flex: 1; min-width: 0; padding: 0; font: inherit; font-size: calc(13 * var(--u)); color: var(--cream); background: none; border: 0; outline: 0; font-variant-numeric: tabular-nums; }
+  .fk .hexline:focus-within { border-bottom-color: color-mix(in srgb, var(--faint) 70%, transparent); }
+
+  .fk .hub { margin: calc(6 * var(--u)) 0 0; padding: 0; list-style: none; }
+  .fk .hub li + li { border-top: calc(1 * var(--u)) solid var(--border); }
+  .fk .hub button { display: flex; align-items: center; gap: calc(14 * var(--u)); width: 100%; padding: calc(10 * var(--u)) calc(8 * var(--u)); font: inherit; text-align: left; color: inherit; background: none; border: 0; border-radius: calc(9 * var(--u)); cursor: pointer; }
+  .fk .hub button:hover { background: color-mix(in srgb, var(--cream) 6%, transparent); }
+  .fk .hub .jp { width: calc(22 * var(--u)); font-size: calc(18 * var(--u)); text-align: center; color: var(--icon-dim); }
+  .fk .hub__t { flex: 1; display: grid; gap: calc(2 * var(--u)); }
+  .fk .hub__t b { font-size: calc(13 * var(--u)); font-weight: 600; color: var(--cream); }
+  .fk .hub__t small { font-size: calc(10.5 * var(--u)); color: var(--faint); }
+  .fk .hub .chev { width: calc(13 * var(--u)); height: calc(13 * var(--u)); color: var(--faint); }
+
+  .fk .toggle { position: relative; width: calc(34 * var(--u)); height: calc(20 * var(--u)); padding: 0; background: var(--ghost); border: calc(1 * var(--u)) solid var(--border); border-radius: 999px; cursor: pointer; transition: background 0.2s; }
+  .fk .toggle::after { content: ''; position: absolute; top: calc(2 * var(--u)); left: calc(2 * var(--u)); width: calc(14 * var(--u)); height: calc(14 * var(--u)); background: var(--cream); border-radius: 50%; transition: transform 0.2s; }
+  .fk .toggle[aria-checked='true'] { background: color-mix(in srgb, var(--accent) 55%, var(--ghost)); }
+  .fk .toggle[aria-checked='true']::after { transform: translateX(calc(14 * var(--u))); }
+
+  /* Hover menu */
+  .fk .surf__in.hv { display: block; height: auto; padding: calc(10 * var(--u)) calc(18 * var(--u)); }
+  .fk .hv-row { display: flex; align-items: center; justify-content: center; gap: calc(16 * var(--u)); min-height: calc(34 * var(--u)); width: max-content; margin: 0 auto; }
+  .fk .hv-row.wrap { flex-wrap: wrap; width: 100%; margin: 0; row-gap: calc(10 * var(--u)); }
+  .fk .hv-hair { flex: none; width: 1px; height: calc(22 * var(--u)); background: var(--border); }
+  .fk .hv-row.wrap .hv-hair { display: none; }
+  .fk .hv-row.wrap .hv-icons { flex-wrap: wrap; justify-content: center; width: 100%; row-gap: calc(4 * var(--u)); }
+  .fk .hv-clock, .fk .hv-wx, .fk .hv-rings, .fk .hv-ico { font: inherit; color: inherit; background: none; border: 0; border-radius: calc(9 * var(--u)); cursor: pointer; }
+  .fk .hv-clock { padding: calc(2 * var(--u)) calc(6 * var(--u)); }
+  .fk .hv-clock span { text-transform: uppercase; letter-spacing: 0.12em; font-size: calc(8 * var(--u)); }
+  .fk .hv-wx { display: flex; align-items: center; gap: calc(7 * var(--u)); padding: calc(4 * var(--u)) calc(6 * var(--u)); font-size: calc(14 * var(--u)); color: var(--cream); font-variant-numeric: tabular-nums; }
+  .fk .hv-wx .wx-ico { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+  .fk .hv-rings { display: flex; align-items: center; gap: calc(7 * var(--u)); padding: calc(4 * var(--u)) calc(6 * var(--u)); }
+  .fk .hv-rings svg { width: calc(22 * var(--u)); height: calc(22 * var(--u)); transform: rotate(-90deg); }
+  .fk .hv-rings circle { fill: none; }
+  .fk .hv-rings .t { stroke: var(--ghost); }
+  .fk .hv-rings .a { stroke-linecap: round; }
+  .fk .hv-icons { display: flex; align-items: center; gap: calc(6 * var(--u)); }
+  .fk .hv-ico { display: grid; place-items: center; width: calc(30 * var(--u)); height: calc(30 * var(--u)); padding: 0; color: var(--icon-dim); }
+  .fk .hv-ico svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+  .fk .hv-clock:hover, .fk .hv-wx:hover, .fk .hv-rings:hover, .fk .hv-ico:hover, .fk .hv-ico:focus-visible { background: color-mix(in srgb, var(--cream) 9%, transparent); color: var(--bright); }
+  .fk .hv-clock:focus-visible, .fk .hv-wx:focus-visible, .fk .hv-rings:focus-visible { outline: calc(2 * var(--u)) solid var(--accent); }
+
+  /* Wallpaper surface, as in the live app */
+  .fk .surf__in.wpx { padding: calc(12 * var(--u)) calc(14 * var(--u)) calc(12 * var(--u)); }
+  .fk .wpx-head { display: flex; align-items: center; gap: calc(8 * var(--u)); min-height: calc(24 * var(--u)); }
+  .fk .wpx-path { font-size: calc(10 * var(--u)); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .fk .wpx-demo { font-size: calc(9 * var(--u)); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .fk .wpx-fit { padding: calc(3 * var(--u)) calc(9 * var(--u)); font: inherit; font-size: calc(10 * var(--u)); color: var(--dim); background: none; border: calc(1 * var(--u)) solid var(--border); border-radius: 999px; cursor: pointer; }
+  .fk .wpx-fit:hover { color: var(--cream); }
+  .fk .wpx-body { position: relative; }
+  .fk .wpx-ghost { position: absolute; left: calc(8 * var(--u)); top: 50%; transform: translateY(-50%); font-size: calc(34 * var(--u)); color: var(--ghost); opacity: 0.7; pointer-events: none; }
+  .fk .strip { margin-top: 0; height: calc(128 * var(--u)); }
+  .fk .thumb { top: calc(10 * var(--u)); }
+  .fk .thumb .res { position: absolute; left: 50%; bottom: calc(6 * var(--u)); display: none; padding: calc(2 * var(--u)) calc(8 * var(--u)); font-size: calc(9 * var(--u)); font-weight: 600; color: var(--cream); background: rgba(0, 0, 0, 0.55); border-radius: 999px; transform: translateX(-50%); pointer-events: none; font-variant-numeric: tabular-nums; }
+  .fk .thumb.is-focus .res { display: block; }
+  .fk .thumb.is-on2::after { content: '2'; position: absolute; left: calc(7 * var(--u)); top: calc(29 * var(--u)); display: grid; place-items: center; width: calc(16 * var(--u)); height: calc(16 * var(--u)); font-size: calc(9 * var(--u)); font-weight: 700; color: #fff; background: rgba(0, 0, 0, 0.6); border-radius: 50%; }
+  .fk .thumb .mon { position: absolute; top: calc(5 * var(--u)); right: calc(5 * var(--u)); display: none; align-items: center; gap: calc(5 * var(--u)); padding: calc(4 * var(--u)) calc(6 * var(--u)); background: rgba(0, 0, 0, 0.62); border-radius: calc(6 * var(--u)); }
+  .fk .thumb.is-focus .mon { display: flex; }
+  .fk .thumb .mon-lbl { font-size: calc(8.5 * var(--u)); font-weight: 600; color: var(--cream); }
+  .fk .thumb .mon-lbl:empty { display: none; }
+  .fk .thumb .mon-r { display: block; padding: 0; background: rgba(255, 255, 255, 0.28); border: calc(1 * var(--u)) solid rgba(255, 255, 255, 0.5); border-radius: calc(2 * var(--u)); cursor: pointer; }
+  .fk .thumb .mon-r:hover, .fk .thumb .mon-r.on { background: var(--accent); border-color: var(--accent); }
+  .fk .thumb .hold { position: absolute; left: calc(8 * var(--u)); right: calc(8 * var(--u)); bottom: calc(2 * var(--u)); height: calc(2.5 * var(--u)); background: var(--flame-ink); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform 0.2s ease-out; pointer-events: none; }
+  .fk .thumb.holding .hold { transform: scaleX(1); transition: transform 1s linear; }
+  .fk .wpx-legend { display: flex; justify-content: center; gap: calc(14 * var(--u)); margin-top: calc(2 * var(--u)); font-size: calc(10 * var(--u)); color: var(--faint); }
+  .fk .wpx-legend kbd { margin-right: calc(4 * var(--u)); padding: calc(1 * var(--u)) calc(6 * var(--u)); font-family: inherit; font-weight: 600; color: var(--subtle); background: color-mix(in srgb, var(--cream) 8%, transparent); border-radius: calc(5 * var(--u)); }
+  .fk .wpx-set { margin: calc(2 * var(--u)) 0 0; font-size: calc(10.5 * var(--u)); text-align: center; color: var(--cream); }
+  .fk .wpx-set[hidden], .fk .wpx-legend[hidden] { display: none; }
+
+  /* Interface options */
+  .fk[data-reduce] *, .fk[data-reduce] *::before, .fk[data-reduce] *::after { transition-duration: 0.01s !important; animation-duration: 0.01s !important; animation-iteration-count: 1 !important; }
+  .fk[data-autohide] .pill[data-open=''] { transform: translateY(-72%); }
+  .fk[data-autohide] .pill[data-open='']:hover { transform: none; }
+
+  .demo__hint { margin: 8px 0 0; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-faint); text-align: center; }
+  .fk .n-dnd .slash { display: block; }
+  .fk .n-dnd { color: var(--faint); }
+  .fk .wx-days .c1 { text-transform: uppercase; }
+
+  /* Sound */
+  .fk .snd { padding-top: calc(10 * var(--u)); }
+  .fk .snd-h { display: flex; justify-content: space-between; margin: 0 calc(10 * var(--u)) calc(6 * var(--u)); font-size: calc(9.5 * var(--u)); font-weight: 600; letter-spacing: 0.14em; color: var(--faint); }
+  .fk .snd-tag { letter-spacing: 0.04em; font-weight: 500; }
+  .fk .snd-line { display: flex; align-items: center; gap: calc(12 * var(--u)); padding: calc(8 * var(--u)) calc(10 * var(--u)); border-bottom: calc(1 * var(--u)) solid var(--border); }
+  .fk .snd-mute { display: grid; place-items: center; width: calc(22 * var(--u)); height: calc(22 * var(--u)); padding: 0; color: var(--accent); background: none; border: 0; border-radius: calc(7 * var(--u)); cursor: pointer; }
+  .fk .snd-mute svg { width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
+  .fk .snd-mute:hover { background: color-mix(in srgb, var(--cream) 9%, transparent); }
+  .fk #snd-in .snd-mute { color: var(--icon-dim); }
+  .fk .snd-name { flex: none; width: calc(36 * var(--u)); font-size: calc(13 * var(--u)); color: var(--cream); }
+  .fk .snd-pct { flex: none; width: calc(36 * var(--u)); font-size: calc(11.5 * var(--u)); text-align: right; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .fk .snd-line input[type='range'] { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: calc(18 * var(--u)); margin: 0; background: transparent; cursor: pointer; --p: 50%; }
+  .fk .snd-line input[type='range']::-webkit-slider-runnable-track { height: calc(3 * var(--u)); border-radius: 2px; background: linear-gradient(90deg, var(--accent) var(--p), var(--ghost) var(--p)); }
+  .fk .snd-line input[type='range']::-moz-range-track { height: calc(3 * var(--u)); border-radius: 2px; background: linear-gradient(90deg, var(--accent) var(--p), var(--ghost) var(--p)); }
+  .fk .snd-line input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: calc(3.5 * var(--u)); height: calc(14 * var(--u)); margin-top: calc(-5.5 * var(--u)); background: var(--subtle); border: 0; border-radius: 2px; }
+  .fk .snd-line input[type='range']::-moz-range-thumb { width: calc(3.5 * var(--u)); height: calc(14 * var(--u)); background: var(--subtle); border: 0; border-radius: 2px; }
+  .fk .is-muted input[type='range'] { opacity: 0.5; }
+  .fk .snd-list { display: grid; gap: calc(2 * var(--u)); padding-top: calc(4 * var(--u)); }
+  .fk .snd-dev { display: flex; align-items: center; gap: calc(12 * var(--u)); width: 100%; padding: calc(9 * var(--u)) calc(10 * var(--u)); font: inherit; font-size: calc(12 * var(--u)); text-align: left; color: var(--dim); background: none; border: 0; border-radius: calc(10 * var(--u)); cursor: pointer; }
+  .fk .snd-dev svg { flex: none; width: calc(15 * var(--u)); height: calc(15 * var(--u)); color: var(--icon-dim); }
+  .fk .snd-dev span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fk .snd-dev .snd-check { display: none; }
+  .fk .snd-dev:hover { background: color-mix(in srgb, var(--cream) 6%, transparent); }
+  .fk .snd-dev.on { font-weight: 600; color: var(--cream); background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .fk .snd-dev.on svg:first-child { color: var(--accent); }
+  .fk .snd-dev.on .snd-check { display: block; color: var(--accent); }
+
+  /* Record */
+  .fk .rec-status { font-size: calc(10 * var(--u)); letter-spacing: 0.14em; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .fk .rec-status.on { color: var(--flame-ink); }
+  .fk .rec-src { position: relative; display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: calc(10 * var(--u)); padding: calc(16 * var(--u)) calc(20 * var(--u)); font: inherit; text-align: left; color: inherit; background: color-mix(in srgb, var(--cream) 7%, transparent); border: 0; border-radius: calc(14 * var(--u)); cursor: pointer; }
+  .fk .rec-src:hover { background: color-mix(in srgb, var(--cream) 10%, transparent); }
+  .fk .rec-src .cn { position: absolute; width: calc(12 * var(--u)); height: calc(12 * var(--u)); border: 0 solid var(--accent); opacity: 0.7; border-radius: calc(5 * var(--u)); }
+  .fk .rec-src .tl { top: calc(8 * var(--u)); left: calc(8 * var(--u)); border-top-width: calc(2 * var(--u)); border-left-width: calc(2 * var(--u)); }
+  .fk .rec-src .tr { top: calc(8 * var(--u)); right: calc(8 * var(--u)); border-top-width: calc(2 * var(--u)); border-right-width: calc(2 * var(--u)); }
+  .fk .rec-src .bl { bottom: calc(8 * var(--u)); left: calc(8 * var(--u)); border-bottom-width: calc(2 * var(--u)); border-left-width: calc(2 * var(--u)); }
+  .fk .rec-src .br { bottom: calc(8 * var(--u)); right: calc(8 * var(--u)); border-bottom-width: calc(2 * var(--u)); border-right-width: calc(2 * var(--u)); }
+  .fk .rec-src__t { display: grid; gap: calc(5 * var(--u)); }
+  .fk .rec-src__t b { font-size: calc(14 * var(--u)); font-weight: 500; color: var(--cream); }
+  .fk .rec-src__t small { display: flex; align-items: center; gap: calc(6 * var(--u)); font-size: calc(10.5 * var(--u)); color: var(--dim); }
+  .fk .rec-src .dot { width: calc(5 * var(--u)); height: calc(5 * var(--u)); border-radius: 50%; background: var(--accent); }
+  .fk .rec-src .chev { width: calc(13 * var(--u)); height: calc(13 * var(--u)); color: var(--faint); transition: transform 0.2s; }
+  .fk .rec-src[aria-expanded='true'] .chev { transform: rotate(180deg); }
+  .fk .rec-list { display: grid; gap: calc(2 * var(--u)); margin-top: calc(4 * var(--u)); }
+  .fk .rec-list[hidden], .fk .rec-recent[hidden], .fk .rec-clear[hidden] { display: none; }
+  .fk .rec-opt { display: flex; justify-content: space-between; padding: calc(8 * var(--u)) calc(14 * var(--u)); font: inherit; font-size: calc(12 * var(--u)); color: var(--dim); background: none; border: 0; border-radius: calc(9 * var(--u)); cursor: pointer; }
+  .fk .rec-opt small { font-size: calc(10 * var(--u)); color: var(--faint); }
+  .fk .rec-opt:hover { background: color-mix(in srgb, var(--cream) 6%, transparent); }
+  .fk .rec-opt.on { color: var(--cream); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  .fk .rec-go { display: flex; align-items: center; gap: calc(14 * var(--u)); width: 100%; margin-top: calc(10 * var(--u)); padding: calc(14 * var(--u)) calc(18 * var(--u)); font: inherit; color: var(--cream); background: color-mix(in srgb, var(--accent) 20%, transparent); border: 0; border-radius: calc(14 * var(--u)); cursor: pointer; }
+  .fk .rec-go:hover { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+  .fk .rec-go b { font-size: calc(14 * var(--u)); font-weight: 600; }
+  .fk .rec-go small { font-size: calc(10.5 * var(--u)); color: var(--faint); }
+  .fk .rec-disc { width: calc(18 * var(--u)); height: calc(18 * var(--u)); border-radius: 50%; background: var(--accent); transition: border-radius 0.2s; }
+  .fk .rec-go.on .rec-disc { border-radius: calc(4 * var(--u)); background: var(--flame-ink); animation: rec-pulse 1.4s ease-in-out infinite; }
+  @keyframes rec-pulse { 50% { opacity: 0.45; } }
+  .fk .rec-sliders { margin-top: calc(10 * var(--u)); border-top: calc(1 * var(--u)) solid var(--border); }
+  .fk .rec-sliders .snd-line { padding: calc(7 * var(--u)) calc(4 * var(--u)); border-bottom: 0; }
+  .fk .rec-sliders .snd-name { width: calc(80 * var(--u)); }
+  .fk .rec-ico { display: grid; place-items: center; width: calc(22 * var(--u)); color: var(--accent); }
+  .fk .rec-ico svg { width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
+  .fk .rec-save { display: flex; align-items: center; gap: calc(10 * var(--u)); margin: calc(4 * var(--u)) 0 0; padding: calc(11 * var(--u)) calc(4 * var(--u)); border-top: calc(1 * var(--u)) solid var(--border); border-bottom: calc(1 * var(--u)) solid var(--border); font-size: calc(11 * var(--u)); }
+  .fk .rec-k, .fk .rec-act { font-size: calc(9.5 * var(--u)); font-weight: 600; letter-spacing: 0.14em; color: var(--faint); }
+  .fk .rec-path { color: var(--dim); }
+  .fk .rec-rh { display: flex; align-items: center; gap: calc(6 * var(--u)); margin: calc(10 * var(--u)) calc(4 * var(--u)) calc(8 * var(--u)); font-size: calc(9.5 * var(--u)); letter-spacing: 0.14em; color: var(--faint); }
+  .fk .rec-rh b { font-weight: 600; }
+  .fk .rec-rh .jp { font-size: calc(13 * var(--u)); letter-spacing: 0; }
+  .fk .rec-clear { display: flex; align-items: center; gap: calc(5 * var(--u)); padding: 0; font: inherit; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); background: none; border: 0; cursor: pointer; }
+  .fk .rec-clear .jp { font-size: calc(13 * var(--u)); letter-spacing: 0; }
+  .fk .rec-recent { display: flex; flex-wrap: wrap; gap: calc(10 * var(--u)); padding: 0 calc(4 * var(--u)) calc(4 * var(--u)); }
+  .fk .rec-clip { margin: 0; width: calc(96 * var(--u)); }
+  .fk .rec-thumb { position: relative; display: grid; place-items: center; height: calc(58 * var(--u)); background-size: cover; background-position: center; border-radius: calc(9 * var(--u)); border: calc(1 * var(--u)) solid var(--border); color: rgba(255, 255, 255, 0.7); }
+  .fk .rec-thumb svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+  .fk .rec-clip figcaption { display: flex; justify-content: space-between; margin-top: calc(5 * var(--u)); font-size: calc(9.5 * var(--u)); color: var(--dim); font-variant-numeric: tabular-nums; }
+  .fk .rec-clip small { color: var(--faint); font-size: inherit; }
+  .fk .hv-ico.rec { color: var(--flame-ink); }
+
+  /* Media */
+  .fk .surf__in.med { display: flex; padding: 0; min-height: calc(116 * var(--u)); }
+  .fk .med-art { position: relative; display: grid; place-items: center; flex: none; width: calc(112 * var(--u)); background: linear-gradient(90deg, color-mix(in srgb, var(--cream) 14%, transparent), color-mix(in srgb, var(--cream) 5%, transparent)); background-size: cover; background-position: center; color: var(--icon-dim); }
+  .fk .med-art svg { width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
+  .fk .med-art.has { color: rgba(255, 255, 255, 0.85); }
+  .fk .med-body { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding: calc(16 * var(--u)) calc(14 * var(--u)) calc(10 * var(--u)) calc(16 * var(--u)); }
+  .fk .med-title { font-size: calc(15 * var(--u)); font-weight: 500; color: var(--cream); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fk .med-row { display: flex; align-items: center; justify-content: space-between; gap: calc(8 * var(--u)); margin-top: calc(14 * var(--u)); }
+  .fk .med-meta { display: flex; gap: calc(6 * var(--u)); margin: 0; font-size: calc(10.5 * var(--u)); color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fk .med-btns { display: flex; align-items: center; gap: calc(4 * var(--u)); }
+  .fk .kj { display: grid; place-items: center; width: calc(28 * var(--u)); height: calc(28 * var(--u)); padding: 0; font: inherit; font-size: calc(14 * var(--u)); font-weight: 600; color: var(--dim); background: none; border: 0; border-radius: calc(8 * var(--u)); cursor: pointer; }
+  .fk .kj:hover:not(:disabled) { color: var(--cream); background: color-mix(in srgb, var(--cream) 9%, transparent); }
+  .fk .kj:disabled { opacity: 0.45; cursor: default; }
+  .fk .kj--mid { color: var(--subtle); background: color-mix(in srgb, var(--cream) 8%, transparent); }
+  .fk .kj--mid.on { color: var(--accent); }
+  .fk .kj svg { width: calc(12 * var(--u)); height: calc(12 * var(--u)); }
+  .fk .med-line { display: block; width: 100%; height: calc(14 * var(--u)); margin-top: calc(10 * var(--u)); overflow: visible; }
+
+  /* Battery */
+  .fk .bt-status { font-size: calc(10 * var(--u)); letter-spacing: 0.14em; color: var(--faint); }
+  .fk .bt-pct { margin: calc(12 * var(--u)) 0 0; font-size: calc(46 * var(--u)); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: var(--cream); font-variant-numeric: tabular-nums; }
+  .fk .bt-pct.low { color: var(--flame-ink); }
+  .fk .bt-left { margin: calc(6 * var(--u)) 0 0; font-size: calc(12.5 * var(--u)); color: var(--dim); }
+  .fk .bt-line, .fk .bt-hbar { position: relative; height: calc(3 * var(--u)); margin-top: calc(14 * var(--u)); background: var(--ghost); border-radius: 2px; --p: 50%; }
+  .fk .bt-line i, .fk .bt-hbar i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p); background: var(--accent); border-radius: 2px; transition: width 0.3s; }
+  .fk .bt-line i::after { content: ''; position: absolute; right: calc(-5 * var(--u)); top: 50%; width: calc(10 * var(--u)); height: calc(10 * var(--u)); background: var(--accent); border-radius: 50%; transform: translateY(-50%); }
+  .fk .bt-hbar { margin-top: calc(8 * var(--u)); }
+  .fk .bt-hbar i { background: var(--subtle); }
+  .fk .bt-row { display: flex; align-items: center; justify-content: space-between; margin: calc(14 * var(--u)) 0 0; padding-top: calc(10 * var(--u)); font-size: calc(15 * var(--u)); color: var(--cream); font-variant-numeric: tabular-nums; }
+  .fk .bt-row b { font-weight: 400; }
+  .fk .bt-row:first-of-type { border-top: 0; }
+  .fk .bt-row--h { border-top: calc(1 * var(--u)) solid var(--border); }
+  .fk .bt-row .bt-acc { color: var(--accent); }
+  .fk .bt-k { font-size: calc(11 * var(--u)); letter-spacing: 0.12em; color: var(--faint); }
+  .fk .bt-energy { margin: calc(8 * var(--u)) 0 0; font-size: calc(10.5 * var(--u)); color: var(--faint); font-variant-numeric: tabular-nums; }
+  .fk .bt-demo { display: flex; align-items: center; flex-wrap: wrap; gap: calc(8 * var(--u)); margin-top: calc(14 * var(--u)); padding-top: calc(10 * var(--u)); border-top: calc(1 * var(--u)) dashed var(--border); }
+  .fk .bt-demo input[type='range'] { flex: 1; min-width: calc(80 * var(--u)); accent-color: var(--accent); }
+  .fk .hv-bat { padding: calc(4 * var(--u)) calc(6 * var(--u)); font: inherit; font-size: calc(12 * var(--u)); color: var(--dim); background: none; border: 0; border-radius: calc(9 * var(--u)); cursor: pointer; font-variant-numeric: tabular-nums; }
+  .fk .hv-bat:hover { color: var(--bright); background: color-mix(in srgb, var(--cream) 9%, transparent); }
+
+  /* System */
+  .fk .sy-up { font-size: calc(10 * var(--u)); letter-spacing: 0.14em; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .fk .gauges { display: flex; justify-content: space-between; margin-top: calc(8 * var(--u)); }
+  .fk .gauge { position: relative; width: calc(124 * var(--u)); }
+  .fk .gauge svg { display: block; width: 100%; fill: none; stroke-width: 9; stroke-linecap: round; }
+  .fk .g-track { stroke: color-mix(in srgb, var(--cream) 8%, transparent); }
+  .fk .g-val { stroke: var(--accent); transition: stroke-dasharray 0.8s ease; }
+  .fk .gauge p { position: absolute; left: 0; right: 0; margin: 0; text-align: center; }
+  .fk .g-t { top: 34%; font-size: calc(24 * var(--u)); font-weight: 600; color: var(--cream); font-variant-numeric: tabular-nums; }
+  .fk .g-t i { font-style: normal; font-size: calc(13 * var(--u)); font-weight: 500; color: var(--dim); margin-left: calc(1 * var(--u)); }
+  .fk .g-l { top: 58%; font-size: calc(10 * var(--u)); letter-spacing: 0.14em; color: var(--faint); }
+  .fk .g-a { top: 70%; font-size: calc(11.5 * var(--u)); color: var(--dim); font-variant-numeric: tabular-nums; }
+  .fk .sy-row { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: calc(10 * var(--u)); padding-top: calc(12 * var(--u)); border-top: calc(1 * var(--u)) solid var(--border); }
+  .fk .sy-row p { display: grid; gap: calc(6 * var(--u)); margin: 0; text-align: center; }
+  .fk .sy-row p + p { border-left: calc(1 * var(--u)) solid var(--border); }
+  .fk .sy-row b { font-size: calc(15 * var(--u)); font-weight: 600; color: var(--cream); font-variant-numeric: tabular-nums; }
+  .fk .sy-row .upc { color: var(--accent); }
+
+  /* Display */
+  .fk .ds-line { border-bottom: 0; padding-left: calc(4 * var(--u)); padding-right: calc(4 * var(--u)); }
+  .fk .ds-name { width: calc(64 * var(--u)); }
+  .fk .ds-h { margin: calc(10 * var(--u)) calc(4 * var(--u)) calc(2 * var(--u)); }
+  .fk .ds-line + .ds-h { border-top: calc(1 * var(--u)) solid var(--border); padding-top: calc(10 * var(--u)); }
+  .fk .ds-scale { display: flex; width: 100%; margin-top: calc(4 * var(--u)); }
+  .fk .ds-scale button { flex: 1; }
+  .fk .ds-faces { display: grid; grid-template-columns: 1fr 1fr; gap: calc(8 * var(--u)); margin-top: calc(12 * var(--u)); }
+  .fk .ds-face { display: flex; align-items: center; gap: calc(10 * var(--u)); padding: calc(12 * var(--u)) calc(14 * var(--u)); font: inherit; font-size: calc(12 * var(--u)); color: var(--dim); background: color-mix(in srgb, var(--cream) 6%, transparent); border: 0; border-radius: calc(12 * var(--u)); cursor: pointer; }
+  .fk .ds-face svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); color: var(--icon-dim); }
+  .fk .ds-face:hover { background: color-mix(in srgb, var(--cream) 10%, transparent); }
+  .fk .ds-face[aria-pressed='true'] { color: var(--cream); background: color-mix(in srgb, var(--accent) 24%, transparent); }
+  .fk .ds-face[aria-pressed='true'] svg { color: var(--accent); }
+  .fk .snd-dev small { margin-left: calc(6 * var(--u)); font-size: calc(10 * var(--u)); color: var(--faint); font-weight: 400; }
+
+  /* Power */
+  .fk .pw-row { display: flex; align-items: center; justify-content: center; gap: calc(12 * var(--u)); margin-top: calc(14 * var(--u)); }
+  .fk .pw-btn { display: grid; place-items: center; width: calc(50 * var(--u)); height: calc(50 * var(--u)); padding: 0; color: var(--dim); background: none; border: calc(1 * var(--u)) solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: calc(14 * var(--u)); cursor: pointer; transition: background 0.15s, color 0.15s; }
+  .fk .pw-btn svg { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
+  .fk .pw-btn:hover, .fk .pw-btn:focus-visible { color: var(--bright); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  .fk .pw-sep { align-self: center; width: 1px; height: calc(24 * var(--u)); background: var(--border); }
+  .fk .pw-note { min-height: calc(18 * var(--u)); margin: calc(12 * var(--u)) 0 0; font-size: calc(10.5 * var(--u)); text-align: center; color: var(--faint); }
+
+  /* Wi-Fi and Bluetooth */
+  .fk .wf-cur { font-size: calc(11 * var(--u)); color: var(--accent); white-space: nowrap; }
+  .fk .wf-ib { display: grid; place-items: center; width: calc(26 * var(--u)); height: calc(26 * var(--u)); padding: 0; color: var(--icon-dim); background: none; border: 0; border-radius: calc(8 * var(--u)); cursor: pointer; }
+  .fk .wf-ib svg { width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
+  .fk .wf-ib:hover { color: var(--cream); background: color-mix(in srgb, var(--cream) 8%, transparent); }
+  .fk .wf-ib.spin svg { animation: wf-spin 0.9s linear; }
+  @keyframes wf-spin { to { transform: rotate(360deg); } }
+  .fk .s-head .toggle { flex: none; }
+  .fk #wf-body[hidden], .fk .wf-off[hidden], .fk .bt2-list[hidden] { display: none; }
+  .fk .wf-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(22 * var(--u)); padding: calc(8 * var(--u)) calc(4 * var(--u)); border-bottom: calc(1 * var(--u)) solid var(--border); }
+  .fk .wf-grid p { display: flex; justify-content: space-between; align-items: baseline; margin: 0; padding: calc(7 * var(--u)) 0; font-size: calc(12 * var(--u)); }
+  .fk .wf-grid span { color: var(--faint); }
+  .fk .wf-grid b { font-weight: 400; color: var(--cream); font-variant-numeric: tabular-nums; }
+  .fk .wf-band { display: flex; align-items: center; gap: calc(10 * var(--u)); padding: calc(12 * var(--u)) calc(4 * var(--u)); border-bottom: calc(1 * var(--u)) solid var(--border); font-size: calc(10.5 * var(--u)); letter-spacing: 0.14em; }
+  .fk .wf-band b { font-weight: 500; color: var(--dim); }
+  .fk .wf-auto { color: var(--faint); }
+  .fk .wf-h { margin: calc(10 * var(--u)) calc(12 * var(--u)) calc(4 * var(--u)); }
+  .fk .wf-net { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: calc(11 * var(--u)) calc(12 * var(--u)); font: inherit; font-size: calc(13 * var(--u)); text-align: left; color: var(--dim); background: none; border: 0; border-radius: calc(10 * var(--u)); cursor: pointer; }
+  .fk .wf-net svg { width: calc(15 * var(--u)); height: calc(15 * var(--u)); color: var(--icon-dim); }
+  .fk .wf-net:hover { background: color-mix(in srgb, var(--cream) 6%, transparent); }
+  .fk .wf-net.on { color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  .fk .wf-net.on svg { color: var(--accent); }
+  .fk .wf-net.shake { animation: wf-shake 0.4s; }
+  @keyframes wf-shake { 25% { transform: translateX(calc(-3 * var(--u))); } 75% { transform: translateX(calc(3 * var(--u))); } }
+  .fk .wf-ip { margin: calc(3 * var(--u)) calc(12 * var(--u)) calc(4 * var(--u)); font-size: calc(10.5 * var(--u)); color: var(--faint); font-variant-numeric: tabular-nums; }
+  .fk .wf-demo { margin: calc(8 * var(--u)) 0 0; font-size: calc(10 * var(--u)); text-align: center; color: var(--faint); }
+  .fk .wf-off { margin: calc(20 * var(--u)) 0 calc(10 * var(--u)); font-size: calc(12 * var(--u)); text-align: center; color: var(--faint); }
+  .fk .bt2-state { font-size: calc(11 * var(--u)); color: var(--accent); }
+  .fk .bt2-list { display: grid; padding-top: calc(8 * var(--u)); }
+  .fk .bt2-dev { display: flex; align-items: center; gap: calc(14 * var(--u)); width: 100%; padding: calc(7 * var(--u)) calc(6 * var(--u)); font: inherit; text-align: left; color: inherit; background: none; border: 0; border-radius: calc(12 * var(--u)); cursor: pointer; }
+  .fk .bt2-dev:hover { background: color-mix(in srgb, var(--cream) 6%, transparent); }
+  .fk .bt2-tile { display: grid; place-items: center; flex: none; width: calc(28 * var(--u)); height: calc(28 * var(--u)); color: var(--dim); border: calc(1 * var(--u)) solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: calc(9 * var(--u)); }
+  .fk .bt2-tile svg { width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
+  .fk .bt2-t { display: grid; gap: calc(3 * var(--u)); min-width: 0; }
+  .fk .bt2-t b { font-size: calc(13 * var(--u)); font-weight: 500; color: var(--dim); }
+  .fk .bt2-t small { font-size: calc(10 * var(--u)); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fk .bt2-dev.on .bt2-t b { color: var(--cream); }
+  .fk .bt2-dev.on .bt2-t small { color: var(--accent); }
+  .fk .bt2-dev.on .bt2-tile { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+
+  /* Clipboard */
+  .fk .cb-wipe { display: grid; place-items: center; width: calc(20 * var(--u)); height: calc(20 * var(--u)); padding: 0; color: var(--faint); background: none; border: 0; cursor: pointer; }
+  .fk .cb-wipe .jp { font-size: calc(12 * var(--u)); color: inherit; }
+  .fk .cb-wipe:hover { color: var(--cream); }
+  .fk .cb-wipe.holding { color: var(--flame-ink); }
+  .fk .cb-hair { position: relative; height: 1px; margin-top: calc(8 * var(--u)); background: var(--border); }
+  .fk .cb-hair i { position: absolute; top: 0; bottom: 0; right: 0; width: 0; background: linear-gradient(90deg, transparent, var(--flame-ink)); }
+  .fk .cb-list { max-height: calc(224 * var(--u)); margin: calc(6 * var(--u)) 0 0; padding: 0; list-style: none; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(2 * var(--u)); position: relative; }
+  .fk .cb-list::-webkit-scrollbar { display: none; }
+  .fk .cb-list[hidden] { display: none; }
+  .fk .cb-row { display: flex; align-items: center; gap: calc(9 * var(--u)); min-height: calc(28 * var(--u)); padding: 0 calc(11 * var(--u)); border-radius: calc(9 * var(--u)); border: calc(1 * var(--u)) solid transparent; cursor: pointer; }
+  .fk .cb-row.img { min-height: calc(44 * var(--u)); }
+  .fk .cb-row:hover { background: color-mix(in srgb, var(--cream) 4%, transparent); }
+  .fk .cb-row.on { background: color-mix(in srgb, var(--cream) 8%, transparent); border-color: var(--border); }
+  .fk .cb-t { flex: 1; min-width: 0; font-size: calc(11.5 * var(--u)); font-weight: 500; color: var(--subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fk .cb-row.on .cb-t { font-weight: 600; color: var(--cream); }
+  .fk .cb-row.img .cb-t { color: var(--faint); }
+  .fk .cb-thumb { flex: none; width: calc(52 * var(--u)); height: calc(32 * var(--u)); background-size: cover; background-position: center; border-radius: calc(6 * var(--u)); border: calc(1 * var(--u)) solid var(--border); }
+  .fk .cb-size { flex: none; font-size: calc(10.5 * var(--u)); color: var(--faint); font-variant-numeric: tabular-nums; }
+  .fk .cb-tail { position: relative; flex: none; display: grid; place-items: center; width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
+  .fk .cb-tail > * { grid-area: 1 / 1; }
+  .fk .cb-ret { font-style: normal; font-size: calc(12 * var(--u)); color: var(--accent); opacity: 0; }
+  .fk .cb-row.on .cb-ret { opacity: 1; }
+  .fk .cb-x { padding: 0; font: inherit; font-size: calc(10 * var(--u)); color: var(--dim); background: none; border: 0; cursor: pointer; opacity: 0; transition: opacity 0.12s; }
+  .fk .cb-row:hover .cb-x { opacity: 1; }
+  .fk .cb-row:hover .cb-ret { opacity: 0; }
+  .fk .cb-x:hover { color: var(--cream); }
+
+  /* Font and Update */
+  .fk .fn-search { margin-top: calc(6 * var(--u)); background: none; border-radius: 0; border-width: 0 0 calc(1 * var(--u)) 0; padding-left: calc(4 * var(--u)); }
+  .fk .fn-list { max-height: calc(240 * var(--u)); margin: calc(6 * var(--u)) 0 0; padding: 0; list-style: none; overflow-y: auto; scrollbar-width: none; }
+  .fk .fn-list::-webkit-scrollbar { display: none; }
+  .fk .fn-list[hidden] { display: none; }
+  .fk .fn-row { display: block; width: 100%; padding: calc(10 * var(--u)) calc(14 * var(--u)); font-size: calc(14 * var(--u)); text-align: left; color: var(--cream); background: none; border: 0; border-radius: calc(10 * var(--u)); cursor: pointer; }
+  .fk .fn-row:hover { background: color-mix(in srgb, var(--cream) 6%, transparent); }
+  .fk .fn-row.on { background: color-mix(in srgb, var(--cream) 10%, transparent); }
+  .fk .up-row { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: calc(10 * var(--u)); padding: calc(14 * var(--u)) calc(18 * var(--u)) calc(14 * var(--u)) calc(34 * var(--u)); font: inherit; font-size: calc(13.5 * var(--u)); font-weight: 500; text-align: left; color: var(--cream); background: none; border: 0; border-radius: calc(12 * var(--u)); cursor: pointer; }
+  .fk .up-row:hover { background: color-mix(in srgb, var(--cream) 6%, transparent); }
+  .fk .up-ico { display: grid; width: calc(18 * var(--u)); height: calc(18 * var(--u)); color: var(--dim); }
+  .fk .up-ico svg { width: 100%; height: 100%; }
+  .fk .up-row.busy .up-ico { animation: rec-pulse 0.8s ease-in-out infinite; }
+
+  /* Pill layout */
+  .fk .pl-row { gap: calc(12 * var(--u)); padding-top: calc(10 * var(--u)); padding-bottom: calc(10 * var(--u)); }
+  .fk .pl-row .row__name { white-space: nowrap; }
+  .fk .pl-row .seg { flex: none; }
+  .fk .pl-note { margin: calc(8 * var(--u)) 0 0; font-size: calc(10 * var(--u)); text-align: center; color: var(--faint); }
+  .fk[data-noglyph] .s-head .jp, .fk[data-noglyph] .search .jp, .fk[data-noglyph] .rec-rh .jp, .fk[data-noglyph] .rec-clear .jp { display: none; }
+
+  /* Controls under the pill */
+  .keys {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: min(92vw, 980px);
+    margin-top: 28px;
+  }
+
+  .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-dim);
+    background: #0c0c10;
+    border: 1px solid #25252e;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .key:hover,
+  .key[aria-expanded='true'] {
+    color: var(--text);
+    border-color: var(--blue);
+  }
+
+  .key kbd {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 1px 6px;
+    color: var(--text);
+    background: #1a1a22;
+    border: 1px solid #2d2d38;
+    border-radius: 5px;
+  }
+
+  .demo__note {
+    margin: 14px 0 0;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--text-faint);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fk .pill,
+    .fk .surf,
+    .fk .surf.on,
+    .fk .bar { transition: none; }
+  }
+</style>
+
+<script>
+  import { applyTheme, wallpapers, type Effect, type Mode, type ThemeState } from '../lib/theme';
+  import { initLauncher, type LauncherApi } from '../lib/launcher';
+  import { initWallpaper, type WallpaperApi } from '../lib/wallpaper';
+  import { initWeather, type WeatherApi } from '../lib/weather';
+  import { initUsage, type UsageApi } from '../lib/usage';
+  import { initSound } from '../lib/sound';
+  import { initRecorder } from '../lib/recorder';
+  import { initMedia, type MediaApi } from '../lib/media';
+  import { initBattery } from '../lib/battery';
+  import { initSystem, type SystemApi } from '../lib/system';
+  import { initDisplay, type DisplayApi } from '../lib/display';
+  import { initWifi, initBluetooth, type NetApi } from '../lib/net';
+  import { initClipboard, type ClipboardApi } from '../lib/clipboard';
+  import { initFont, initUpdate, type FontApi } from '../lib/font';
+  import { initNotifs } from '../lib/notifs';
+  import { initWorkspaces, type WorkspacesApi } from '../lib/workspaces';
+
+  const fk = document.getElementById('fk') as HTMLElement;
+  const pill = document.getElementById('pill') as HTMLElement;
+  const surfaces = Array.from(pill.querySelectorAll<HTMLElement>('.surf'));
+  const keys = Array.from(document.querySelectorAll<HTMLButtonElement>('.key'));
+
+  /* Logical widths of the surfaces, from the Fukushima app. */
+  const WIDTH: Record<string, number> = { calendar: 318, theme: 340, launcher: 364, wallpaper: 520, weather: 272, usage: 340, inbox: 330, toast: 330, hover: 0, osd: 120, appearance: 340, interface: 340, sound: 340, recorder: 340, media: 400, battery: 340, system: 416, display: 340, power: 340, wifi: 394, bt: 306, clipboard: 364, font: 348, update: 340, pilllayout: 420 };
+  let launcherApi: LauncherApi | undefined;
+  let wallApi: WallpaperApi | undefined;
+  let weatherApi: WeatherApi | undefined;
+  let usageApi: UsageApi | undefined;
+  let mediaApi: MediaApi | undefined;
+  let systemApi: SystemApi | undefined;
+  let wifiApi: NetApi | undefined;
+  let clipApi: ClipboardApi | undefined;
+  let displayApi: DisplayApi | undefined;
+  let fontApi: FontApi | undefined;
+  let notifApi: ReturnType<typeof initNotifs> | undefined;
+  let wsApi: WorkspacesApi | undefined;
+  const BAR = { w: 317, h: 37 };
+
+  /** The hover menu is as wide as its content. On a narrow screen the items wrap into rows. */
+  function hoverWidth(): number {
+    const row = document.getElementById('hv-row')!;
+    row.classList.remove('wrap');
+    const natural = row.offsetWidth / unit() + 36;
+    const avail = (window.innerWidth - 12) / unit();
+    hoverNatural = natural;
+    // A wide window shrinks the scale. A narrow window (a phone) wraps the items into rows.
+    if (natural > avail && window.innerWidth < 720) {
+      row.classList.add('wrap');
+      return Math.floor(avail);
+    }
+    return Math.ceil(natural);
+  }
+
+  let uiScale = 1;
+  let hoverNatural = 0;
+
+  /* Scale. One logical pixel is --s CSS pixels. */
+  let baseScale = 1.8;
+
+  function setScale(): void {
+    baseScale = uiScale * Math.min(2.2, Math.max(1.0, window.innerWidth / 520), Math.max(1.0, window.innerHeight / 330));
+    fk.style.setProperty('--s', baseScale.toFixed(3));
+    layout();
+  }
+
+  let open: string | null = null;
+
+  function unit(): number {
+    return parseFloat(getComputedStyle(fk).getPropertyValue('--s')) || 1.8;
+  }
+
+  /** Set the size of the pill from the open surface. The surface measures its own height. */
+  function layout(): void {
+    if (!open) {
+      pill.style.setProperty('--w', String(BAR.w));
+      pill.style.setProperty('--h', String(BAR.h));
+      fk.style.setProperty('--s', baseScale.toFixed(3));
+      return;
+    }
+    const surf = pill.querySelector<HTMLElement>(`.surf[data-surf="${open}"]`)!;
+    const inner = surf.querySelector<HTMLElement>('.surf__in')!;
+    const wide = open === 'osd' && wsApi ? wsApi.osdWidth() : open === 'hover' ? hoverWidth() : WIDTH[open];
+    pill.style.setProperty('--w', String(wide));
+    // offsetHeight is in CSS pixels. Divide by the scale to get logical pixels.
+    const logical = Math.ceil(inner.offsetHeight / unit());
+    pill.style.setProperty('--h', String(logical));
+    // A tall surface (weather) must fit in the window. Shrink the scale for it. Leave room for the keys below.
+    // The keys, the hint and the note sit under the pill. The caption of the story sits at the bottom. Keep them apart.
+    const under = ['.keys', '.demo__hint', '.demo__note'].reduce((n, q) => n + (document.querySelector<HTMLElement>(q)?.offsetHeight ?? 0), 0) + 64;
+    const cap = document.querySelector<HTMLElement>('.caption.on');
+    const floor = Math.min(cap ? cap.getBoundingClientRect().top : window.innerHeight, window.innerHeight - 40);
+    const fit = Math.max(160, floor - under) / logical;
+    const fitW = open === 'hover' && window.innerWidth >= 720 && hoverNatural > 0 ? (window.innerWidth - 12) / hoverNatural : Infinity;
+    const target = Math.max(0.5, Math.min(baseScale, fit, fitW));
+    if (Math.abs(target - unit()) > 0.01) {
+      fk.style.setProperty('--s', target.toFixed(3));
+      return layout();
+    }
+  }
+
+  function show(name: string | null): void {
+    open = name;
+    pill.dataset.open = name ?? '';
+    surfaces.forEach((s) => {
+      const on = s.dataset.surf === name;
+      s.classList.toggle('on', on);
+      s.toggleAttribute('inert', !on);
+      s.setAttribute('aria-hidden', String(!on));
+    });
+    keys.forEach((k) => k.setAttribute('aria-expanded', String(k.dataset.surface === name)));
+    layout();
+    if (name === 'launcher') launcherApi?.onShow();
+    if (name === 'wallpaper') wallApi?.onShow();
+    if (name === 'weather') weatherApi?.onShow();
+    if (name === 'usage') usageApi?.onShow();
+    if (name === 'media') mediaApi?.onShow(); else mediaApi?.onHide();
+    if (name === 'system') systemApi?.onShow(); else systemApi?.onHide();
+    if (name === 'wifi') wifiApi?.onShow(); else wifiApi?.onHide();
+    if (name === 'clipboard') clipApi?.onShow();
+    if (name === 'font') fontApi?.onShow();
+    if (name === 'inbox') notifApi?.onInbox();
+    if (name === 'toast') notifApi?.renderToast();
+    if (name === 'hover') wsApi?.onShow('hover');
+    if (name !== 'osd') wsApi?.cancel();
+  }
+
+  function toggle(name: string): void {
+    show(open === name ? null : name);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-surface]').forEach((el) => {
+    el.addEventListener('click', () => toggle(el.dataset.surface!));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') show(null);
+    if (e.target instanceof HTMLElement && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || fk.hasAttribute('data-away')) return;
+    if (e.key === 'c' || e.key === 'C') toggle('calendar');
+    if (e.key === 't' || e.key === 'T') toggle('theme');
+    if (e.key === 'l' || e.key === 'L') toggle('launcher');
+    if (e.key === 'w' || e.key === 'W') toggle('wallpaper');
+    if (e.key === 'e' || e.key === 'E') toggle('weather');
+    if (e.key === 'u' || e.key === 'U') toggle('usage');
+    if (e.key === 'n' || e.key === 'N') toggle('inbox');
+    if (e.key === 's' || e.key === 'S') notifApi?.send();
+    if (e.key === 'h' || e.key === 'H') toggle('hover');
+    if (e.key === 'v' || e.key === 'V') toggle('sound');
+    if (e.key === 'r' || e.key === 'R') toggle('recorder');
+    if (e.key === 'm' || e.key === 'M') toggle('media');
+    if (e.key === 'b' || e.key === 'B') toggle('battery');
+    if (e.key === 'y' || e.key === 'Y') toggle('system');
+    if (e.key === 'd' || e.key === 'D') toggle('display');
+    if (e.key === 'p' || e.key === 'P') toggle('power');
+    if (e.key === 'f' || e.key === 'F') toggle('wifi');
+    if (e.key === 'k' || e.key === 'K') toggle('bt');
+    if (e.key === 'x' || e.key === 'X') toggle('clipboard');
+    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && (open === null || open === 'osd')) {
+      e.preventDefault();
+      wsApi?.step(e.key === 'ArrowRight' ? 1 : -1, true);
+    }
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (!open) return;
+    const t = e.target as Node;
+    if (!pill.contains(t) && !(t instanceof HTMLElement && t.closest('.key'))) show(null);
+  });
+
+  /* Clock */
+  const barDay = document.getElementById('bar-day')!;
+  const barTime = document.getElementById('bar-time')!;
+  const clockCfg = { h24: true, seconds: true };
+  function tick(): void {
+    const d = new Date();
+    barDay.textContent = d.toLocaleDateString('en-GB', { weekday: 'short' });
+    const opts: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit', hour12: !clockCfg.h24 };
+    if (clockCfg.seconds) opts.second = '2-digit';
+    const t = d.toLocaleTimeString('en-GB', opts);
+    barTime.textContent = t;
+    const hv = document.getElementById('hv-time');
+    if (hv) hv.textContent = t;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* Calendar */
+  const MONTHS = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+  const TITLES = ['Team sync', 'Design review', 'Dentist', 'Lunch with Sam', 'Gym', 'Plan the week', 'Call with the bank', 'Book club'];
+  const now = new Date();
+  let viewY = now.getFullYear();
+  let viewM = now.getMonth();
+  let selected: number | null = now.getDate();
+  let googleOn = true;
+
+  const calTitle = document.getElementById('cal-title')!;
+  const calGrid = document.getElementById('cal-grid')!;
+  const calList = document.getElementById('cal-list')!;
+  const calSrc = document.getElementById('cal-src') as HTMLButtonElement;
+
+  /** Made-up events. The same day always gets the same events. */
+  function events(y: number, m: number, d: number) {
+    const seed = y * 372 + m * 31 + d;
+    const out: { time: string; title: string; src: 'Google' | 'Local' }[] = [];
+    if (seed % 3 === 0) out.push({ time: `${String(9 + (seed % 6)).padStart(2, '0')}:00`, title: TITLES[seed % TITLES.length], src: 'Google' });
+    if (seed % 4 === 0) out.push({ time: `${String(14 + (seed % 5)).padStart(2, '0')}:30`, title: TITLES[(seed + 3) % TITLES.length], src: 'Local' });
+    return out;
+  }
+
+  function renderCalendar(): void {
+    calTitle.textContent = `${MONTHS[viewM]} ${viewY}`;
+    const first = (new Date(viewY, viewM, 1).getDay() + 6) % 7; // Monday first
+    const days = new Date(viewY, viewM + 1, 0).getDate();
+    const prevDays = new Date(viewY, viewM, 0).getDate();
+    const rows = Math.ceil((first + days) / 7);
+    calGrid.innerHTML = '';
+    for (let i = 0; i < rows * 7; i++) {
+      const d = i - first + 1;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'day';
+      if (d < 1 || d > days) {
+        b.classList.add('day--out');
+        b.tabIndex = -1;
+        b.textContent = String(d < 1 ? prevDays + d : d - days);
+        b.setAttribute('aria-hidden', 'true');
+      } else {
+        b.textContent = String(d);
+        const ev = events(viewY, viewM, d).filter((e) => googleOn || e.src === 'Local');
+        const g = ev.some((e) => e.src === 'Google');
+        const l = ev.some((e) => e.src === 'Local');
+        if (g) { const i1 = document.createElement('i'); i1.className = 'g' + (l ? ' both' : ''); b.append(i1); }
+        if (l) { const i2 = document.createElement('i'); i2.className = 'l'; b.append(i2); }
+        const isToday = viewY === now.getFullYear() && viewM === now.getMonth() && d === now.getDate();
+        if (isToday) {
+          b.classList.add('day--today');
+          const mins = now.getHours() * 60 + now.getMinutes();
+          b.style.setProperty('--p', String(mins / 1440));
+        }
+        if (d === selected) b.classList.add('day--sel');
+        b.setAttribute('aria-label', `${d} ${MONTHS[viewM].toLowerCase()} ${viewY}${ev.length ? `, ${ev.length} example event${ev.length > 1 ? 's' : ''}` : ''}`);
+        b.addEventListener('click', () => { selected = d; renderCalendar(); });
+      }
+      calGrid.append(b);
+    }
+    // Agenda for the selected day
+    calList.innerHTML = '';
+    if (selected) {
+      for (const e of events(viewY, viewM, selected).filter((x) => googleOn || x.src === 'Local')) {
+        const li = document.createElement('li');
+        li.innerHTML = `<time>${e.time}</time><span></span><em>${e.src === 'Google' ? 'Google · example' : 'Local · example'}</em>`;
+        li.querySelector('span')!.textContent = e.title;
+        calList.append(li);
+      }
+    }
+    if (open === 'calendar') layout();
+  }
+
+  document.getElementById('cal-prev')!.addEventListener('click', () => { viewM--; if (viewM < 0) { viewM = 11; viewY--; } selected = null; renderCalendar(); });
+  document.getElementById('cal-next')!.addEventListener('click', () => { viewM++; if (viewM > 11) { viewM = 0; viewY++; } selected = null; renderCalendar(); });
+  calSrc.addEventListener('click', () => {
+    googleOn = !googleOn;
+    calSrc.setAttribute('aria-pressed', String(googleOn));
+    renderCalendar();
+  });
+  renderCalendar();
+
+  /* Theme */
+  const state: ThemeState = { mode: 'dark', wallpaper: wallpapers[0], hue: 24, manualDark: true };
+  const segMode = document.getElementById('seg-mode')!;
+  const segTone = document.getElementById('seg-tone')!;
+  const hexIn = document.getElementById('hex-in') as HTMLInputElement;
+  const foldMan = document.getElementById('fold-manual')!;
+  const hue = document.getElementById('hue') as HTMLInputElement;
+  const caption = document.getElementById('hex-caption')!;
+
+  let nextEffect: Effect = 'fade';
+
+  /** The wallpaper surface calls this when the reader applies a wallpaper. */
+  function applyWallpaper(id: string, effect: Effect): void {
+    state.wallpaper = wallpapers.find((w) => w.id === id) ?? state.wallpaper;
+    nextEffect = effect;
+    sync();
+  }
+
+  function sync(): void {
+    applyTheme(fk, state);
+    segMode.querySelectorAll<HTMLElement>('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === state.mode)));
+    segTone.querySelectorAll<HTMLElement>('button').forEach((b) => b.setAttribute('aria-checked', String((b.dataset.tone === 'dark') === state.manualDark)));
+    foldMan.hidden = state.mode !== 'manual';
+    const accent = getComputedStyle(fk).getPropertyValue('--accent').trim();
+    caption.textContent = `${accent} · ${state.manualDark ? 'dark' : 'light'}`;
+    if (open === 'theme') layout();
+    document.dispatchEvent(new CustomEvent('fk:wallpaper', { detail: { id: state.wallpaper.id, effect: nextEffect } }));
+    nextEffect = 'fade';
+  }
+
+  segMode.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button[data-mode]');
+    if (!b) return;
+    state.mode = b.dataset.mode as Mode;
+    sync();
+  });
+  segTone.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button[data-tone]');
+    if (!b) return;
+    state.manualDark = b.dataset.tone === 'dark';
+    sync();
+  });
+  hue.addEventListener('input', () => { state.hue = Number(hue.value); sync(); });
+  hexIn.addEventListener('keydown', (e) => {
+    e.stopPropagation();
+    if (e.key !== 'Enter') return;
+    const raw = hexIn.value.trim().replace(/^#/, '');
+    if (/^[0-9a-fA-F]{6}$/.test(raw)) {
+      const n = parseInt(raw, 16);
+      const r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+      let h = 0;
+      if (d > 0) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      state.hue = Math.round(((h * 60) + 360) % 360);
+      hue.value = String(state.hue);
+      sync();
+    }
+    hexIn.value = '';
+  });
+
+  /* Interface options */
+  const segScale = document.getElementById('seg-scale')!;
+  segScale.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button[data-scale]');
+    if (!b) return;
+    uiScale = Number(b.dataset.scale);
+    segScale.querySelectorAll<HTMLElement>('button').forEach((c) => c.setAttribute('aria-checked', String(c === b)));
+    setScale();
+  });
+  for (const [id, attr] of [['tg-motion', 'data-reduce'], ['tg-hide', 'data-autohide']] as const) {
+    const t = document.getElementById(id)!;
+    t.addEventListener('click', () => {
+      const on = t.getAttribute('aria-checked') !== 'true';
+      t.setAttribute('aria-checked', String(on));
+      fk.toggleAttribute(attr, on);
+    });
+  }
+
+  /* Hover menu. A mouse over the bar opens it. A tap on the bar opens it too. */
+  const bar = document.getElementById('bar')!;
+  let hoverTimer = 0;
+  bar.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'mouse' && open === null && !fk.hasAttribute('data-away')) show('hover');
+  });
+  bar.addEventListener('click', () => { if (!fk.hasAttribute('data-away')) toggle('hover'); });
+  pill.addEventListener('pointerenter', () => window.clearTimeout(hoverTimer));
+  pill.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse' || open !== 'hover') return;
+    hoverTimer = window.setTimeout(() => { if (open === 'hover') show(null); }, 450);
+  });
+
+  /* The story drives the pill with commands. Visitors can still click it at any time. */
+  interface Command { presence?: boolean; surface?: string | null; mode?: Mode; wallpaper?: string; effect?: Effect; type?: string; load?: number; notify?: boolean; ws?: 1 | -1; display?: { brightness: number; night: boolean } }
+  document.addEventListener('fk:command', (e) => {
+    const c = (e as CustomEvent<Command>).detail;
+    if (c.presence !== undefined) {
+      fk.toggleAttribute('data-away', !c.presence);
+      if (!c.presence) show(null);
+    }
+    if (c.surface !== undefined) show(c.surface);
+    if (c.mode) state.mode = c.mode;
+    if (c.wallpaper) {
+      state.wallpaper = wallpapers.find((w) => w.id === c.wallpaper) ?? state.wallpaper;
+      nextEffect = c.effect ?? 'fade';
+      wallApi?.setApplied(state.wallpaper.id);
+    }
+    if (c.load !== undefined) usageApi?.setLoad(c.load);
+    if (c.notify) notifApi?.send();
+    if (c.display) displayApi?.set(c.display.brightness, c.display.night);
+    if (c.ws) wsApi?.step(c.ws, true);
+    if (c.type !== undefined && !launcherApi?.touched()) launcherApi?.type(c.type);
+    sync();
+  });
+
+  launcherApi = initLauncher({ relayout: layout, close: () => show(null) });
+  wsApi = initWorkspaces({
+    unit,
+    relayout: layout,
+    open: () => open,
+    show: (n) => show(n),
+    reduceMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  });
+  document.getElementById('switch-ws')!.addEventListener('click', () => wsApi?.step(1, true));
+  notifApi = initNotifs({
+    relayout: layout,
+    toast: () => show('toast'),
+    isOpen: (n) => open === n,
+    closeToast: () => { if (open === 'toast') show(null); },
+  });
+  document.getElementById('send-note')!.addEventListener('click', () => notifApi?.send());
+  weatherApi = initWeather({ relayout: layout });
+  usageApi = initUsage({ relayout: layout });
+  initSound({ relayout: layout });
+  initRecorder({ relayout: layout });
+  mediaApi = initMedia({ relayout: layout });
+  initBattery({ relayout: layout });
+  systemApi = initSystem({ relayout: layout });
+  displayApi = initDisplay({ relayout: layout });
+  wifiApi = initWifi({ relayout: layout });
+  initBluetooth({ relayout: layout });
+  fontApi = initFont({ relayout: layout, target: fk });
+  initUpdate();
+  const plSeg = (id: string, fn: (v: string) => void): void => {
+    const el = document.getElementById(id)!;
+    el.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('button[data-v]');
+      if (!b) return;
+      el.querySelectorAll<HTMLElement>('button').forEach((c) => c.setAttribute('aria-checked', String(c === b)));
+      fn(b.dataset.v!);
+    });
+  };
+  plSeg('pl-main', () => undefined);
+  plSeg('pl-fmt', (v) => { clockCfg.h24 = v === '24'; tick(); layout(); });
+  const plToggle = (id: string, fn: (on: boolean) => void): void => {
+    const el = document.getElementById(id)!;
+    el.addEventListener('click', () => {
+      const on = el.getAttribute('aria-checked') !== 'true';
+      el.setAttribute('aria-checked', String(on));
+      fn(on);
+    });
+  };
+  plToggle('pl-sec', (on) => { clockCfg.seconds = on; tick(); layout(); });
+  plToggle('pl-jp', (on) => fk.toggleAttribute('data-noglyph', !on));
+  plToggle('pl-vis', () => undefined);
+  clipApi = initClipboard({ relayout: layout, close: () => show(null) });
+  const pwNote = document.getElementById('pw-note')!;
+  document.querySelectorAll<HTMLElement>('.pw-btn').forEach((b) => {
+    b.addEventListener('click', () => { pwNote.textContent = `Would ${b.dataset.act!.toLowerCase()}. This is a demo. Nothing runs.`; });
+  });
+  wallApi = initWallpaper({ apply: applyWallpaper, isOpen: () => open === 'wallpaper' });
+
+  window.addEventListener('resize', setScale);
+  setScale();
+  sync();
+</script>
