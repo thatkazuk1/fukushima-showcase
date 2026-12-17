@@ -32,19 +32,21 @@ fukushima-showcase is the public site of [Fukushima](https://github.com/thatkazu
 
 The demo recreates the interface in HTML, CSS and TypeScript. It is not the app, and it shows no screenshot. All data in it is example data. The pages load no third-party script, set no cookie and use no browser storage.
 
-The site is planned for **<https://fukushima.kazuki.uk>**. It is not deployed yet. See [Project Status](#project-status).
+GitHub Pages hosts the site at **<https://fukushima.kazuki.uk>**. See [Project Status](#project-status) for the state of the deployment.
 
 ## Project Status
 
 This is a prototype. The site builds four pages, and the demo works in the desktop and mobile layouts that I tested.
 
-Open work before the site goes live:
+A GitHub Actions workflow (`.github/workflows/pages.yml`) builds the site and publishes it to GitHub Pages on each push to `master`.
 
-- No host is chosen, and the DNS record for `fukushima.kazuki.uk` does not exist.
-- The Privacy Policy has four `TODO` markers. Each marker names a claim that nobody has checked yet.
+Open work:
+
+- The DNS record for `fukushima.kazuki.uk` must point to GitHub Pages: a `CNAME` record from `fukushima` to `thatkazuk1.github.io`. Until then, GitHub serves the site only at its own address.
+- The site lists the narrow Google permissions that are planned. The Fukushima app still requests `calendar.readonly`. Change the app before the Google review.
 - Three demo surfaces (Display, Media and Clipboard) were not compared with a clean capture of the running app.
 
-The repository is local and has no remote. `master` is the only branch.
+The remote is `thatkazuk1/fukushima-showcase` on GitHub. `master` is the default branch. Change it only through a pull request.
 
 ## Features
 
@@ -72,7 +74,9 @@ src/
 └── styles/       Global CSS and theme tokens.
 public/
 ├── wallpapers/   Ten wallpapers, each in a full size and a small size.
+├── favicon.*     The shokunbi icon (ICO, SVG and the Apple touch icon).
 └── CNAME         The host name for GitHub Pages.
+.github/workflows/pages.yml   Builds the site and deploys it to GitHub Pages.
 ```
 
 - `src/components/Pill.astro` sizes every part with `calc(N * var(--u))`, where N is a logical pixel of the app. A layout function scales the pill to fit the window.
@@ -117,10 +121,8 @@ To run the site on your computer:
 
 The site calls no third-party service at runtime. These services are part of the plan:
 
-- **GitHub** - the source of the Fukushima app, and a possible host for the site.
+- **GitHub** - the source of the Fukushima app, and the host of the site (GitHub Pages).
 - **Wikimedia Commons** - the source of the wallpapers. I downloaded them once. The site serves its own copies.
-
-No host is chosen yet.
 
 ## Installation & Development
 
