@@ -497,6 +497,9 @@
   }
 
   .fk {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --dur-morph: 280ms;
     --s: 1.8;
     --u: calc(var(--s) * 1px);
     position: relative;
@@ -519,7 +522,7 @@
     border-top: 0;
     border-radius: 0 0 calc(16 * var(--u)) calc(16 * var(--u));
     box-shadow: 0 calc(18 * var(--u)) calc(60 * var(--u)) rgba(0, 0, 0, 0.5), 0 0 calc(80 * var(--u)) color-mix(in srgb, var(--accent) 18%, transparent);
-    transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.7s, background 0.4s, border-color 0.4s;
+    transition: width var(--dur-morph) var(--ease-out), height var(--dur-morph) var(--ease-out), transform 400ms var(--ease-out), opacity 200ms var(--ease-out), background 200ms ease, border-color 200ms ease;
   }
 
   /* The pill is away until the story brings it in. Without JavaScript it stays in view. */
@@ -986,7 +989,7 @@
     opacity: var(--op);
     filter: saturate(var(--sat));
     transform: translateX(calc(var(--x) * var(--u))) scale(var(--sc));
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s, filter 0.4s;
+    transition: transform 0.5s var(--ease-out), opacity 0.4s, filter 0.4s;
   }
 
   .fk .thumb.is-focus { border-color: color-mix(in srgb, var(--cream) 60%, transparent); box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, 0.4); }
@@ -1110,7 +1113,7 @@
   .fk .u-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
   .fk .u-ring circle { fill: none; }
   .fk .u-ring .trk { stroke: var(--ghost); }
-  .fk .u-ring .arc { stroke-linecap: round; transition: stroke-dashoffset 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), stroke 0.3s; }
+  .fk .u-ring .arc { stroke-linecap: round; transition: stroke-dashoffset 0.9s var(--ease-out), stroke 0.3s; }
   .fk .u-mid { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(13 * var(--u)); font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
   .fk .u-name { display: flex; align-items: center; gap: calc(6 * var(--u)); margin: 0; font-size: calc(11.5 * var(--u)); font-weight: 600; color: var(--cream); }
   .fk .u-card.is-empty .u-name { color: var(--dim); }
