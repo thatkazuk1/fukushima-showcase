@@ -172,6 +172,7 @@ if (story) {
       z = 1;
     }
     boot$.style.opacity = String(boot);
+    boot$.style.filter = boot > 0 && boot < 1 ? `blur(${((1 - boot) * 2).toFixed(2)}px)` : '';
     logo$.style.opacity = String(logo);
     bar$.style.transform = `scaleX(${bar})`;
     login.style.opacity = String(loginOp);
