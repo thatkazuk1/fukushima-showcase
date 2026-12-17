@@ -22,7 +22,7 @@ This policy applies to the Fukushima app and to the Google user data that the ap
 
 ## Who is responsible
 
-{facts.developer} is the developer of Fukushima. Contact: [{facts.contact}](mailto:{facts.contact}).
+{facts.developer} is the developer of Fukushima. Contact: <a href={`mailto:${facts.contact}`}>{facts.contact}</a>.
 
 Fukushima can use a Google client that the developer owns. It can also use a Google client that you create in your own Google Cloud project. See [Your own Google client](#your-own-google-client).
 
@@ -87,7 +87,7 @@ In plain words, the Limited Use requirements mean this for Fukushima:
 - Fukushima signs you in with the standard OAuth method for desktop apps: a browser window and a local loopback address.
 - Token files use the file permissions that this policy describes.
 - There is no server of the developer, so there is no central store of your data that someone can break into.
-- The source code is open. You can read it on [GitHub]({facts.repo}).
+- The source code is open. You can read it on <a href={facts.repo}>GitHub</a>.
 
 ## Retention and deletion
 
@@ -106,7 +106,7 @@ Events leave the computer memory when the shell stops.
 
 ## Your own Google client
 
-You can connect Fukushima with a Google client that you create in your own Google Cloud project. The [setup guide]({facts.setupGuide}) shows how.
+You can connect Fukushima with a Google client that you create in your own Google Cloud project. The <a href={facts.setupGuide}>setup guide</a> shows how.
 
 - You own that Google Cloud project and its client. The developer has no access to it.
 - The client ID and the client secret stay in the file <code>client.json</code> on your computer.
@@ -132,4 +132,4 @@ The developer changes this page before a new version of Fukushima uses Google da
 
 ## Contact
 
-Questions about this policy or about your data: [{facts.contact}](mailto:{facts.contact}).
+Questions about this policy or about your data: <a href={`mailto:${facts.contact}`}>{facts.contact}</a>.

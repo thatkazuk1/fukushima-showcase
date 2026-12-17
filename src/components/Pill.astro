@@ -1965,7 +1965,7 @@
   }
 
   /** Set the size of the pill from the open surface. The surface measures its own height. */
-  function layout(): void {
+  function layout(depth = 0): void {
     if (!open) {
       pill.style.setProperty('--w', String(BAR.w));
       pill.style.setProperty('--h', String(BAR.h));
@@ -1987,9 +1987,10 @@
     const fit = Math.max(160, floor - under) / logical;
     const fitW = open === 'hover' && window.innerWidth >= 720 && hoverNatural > 0 ? (window.innerWidth - 12) / hoverNatural : Infinity;
     const target = Math.max(0.5, Math.min(baseScale, fit, fitW));
-    if (Math.abs(target - unit()) > 0.01) {
+    // Stop after a few passes, so a scale that does not settle cannot loop for ever.
+    if (depth < 4 && Math.abs(target - unit()) > 0.01) {
       fk.style.setProperty('--s', target.toFixed(3));
-      return layout();
+      return layout(depth + 1);
     }
   }
 
