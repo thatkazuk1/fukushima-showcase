@@ -13,7 +13,7 @@ const chapters = [
     text: 'It runs Linux and Hyprland. Scroll to turn it on.',
   },
   {
-    key: 'login',
+    key: 'session',
     kicker: 'The session',
     title: 'The session starts.',
     text: 'Fukushima starts with your Hyprland session. Nothing here asks for an account.',
@@ -125,7 +125,7 @@ const chapters = [
     key: 'power',
     kicker: '17 · Power',
     title: 'Then, quiet.',
-    text: 'Lock, log out, suspend, restart or shut down. Each one is one tap. In this demo, no button runs.',
+    text: 'Lock, end the session, suspend, restart or shut down. Each one is one tap. In this demo, no button runs.',
   },
 ];
 ---
@@ -153,19 +153,19 @@ const chapters = [
               </div>
               <div class="grain"></div>
 
-              <div class="login">
-                <p class="login__clock"><b>09:41</b><span>Thursday, 17 December</span></p>
-                <div class="login__avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.7 3.7-5.6 7.2-5.6s6.3 1.9 7.2 5.6"/></svg></div>
-                <p class="login__name">demo</p>
-                <div class="login__field"><span class="login__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-                <p class="login__hint">Hyprland session</p>
-                <p class="login__welcome">Welcome</p>
+              <div class="lockscreen">
+                <p class="lockscreen__clock"><b>09:41</b><span>Thursday, 17 December</span></p>
+                <div class="lockscreen__avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.7 3.7-5.6 7.2-5.6s6.3 1.9 7.2 5.6"/></svg></div>
+                <p class="lockscreen__name">demo</p>
+                <div class="lockscreen__field"><span class="lockscreen__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+                <p class="lockscreen__hint">Hyprland session</p>
+                <p class="lockscreen__welcome">Welcome</p>
               </div>
 
               <div class="boot">
                 <ol class="boot__log">
                   <li>[ OK ] Reached target Basic System</li>
-                  <li>[ OK ] Started Login Service</li>
+                  <li>[ OK ] Started Session Manager</li>
                   <li>[ OK ] Started Network Manager</li>
                   <li>[ OK ] Reached target Graphical Interface</li>
                   <li>[ OK ] Started Hyprland</li>
@@ -217,7 +217,7 @@ const chapters = [
   <style>
     .fk[data-away] .pill { transform: none; opacity: 1; }
     .fk[data-away] ~ .keys, .fk[data-away] ~ .demo__note { opacity: 1; }
-    .boot, .login { display: none; }
+    .boot, .lockscreen { display: none; }
   </style>
 </noscript>
 
@@ -362,8 +362,8 @@ const chapters = [
   .boot__bar { width: 17cqw; height: 0.3cqw; background: rgba(255, 255, 255, 0.16); border-radius: 99px; overflow: hidden; }
   .boot__bar i { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(0); background: rgba(255, 255, 255, 0.85); }
 
-  /* Login screen. It sits over the wallpaper, which shows through a blur. */
-  .login {
+  /* Lock screen. It sits over the wallpaper, which shows through a blur. */
+  .lockscreen {
     position: absolute;
     inset: 0;
     z-index: 2;
@@ -379,23 +379,23 @@ const chapters = [
     color: #fff;
   }
 
-  .login__clock { position: absolute; top: 5cqw; left: 0; right: 0; margin: 0; display: grid; justify-items: center; gap: 0.5cqw; text-shadow: 0 0.1cqw 1cqw rgba(0, 0, 0, 0.4); }
-  .login__clock b { font-size: 6.4cqw; font-weight: 300; letter-spacing: -0.02em; line-height: 1; }
-  .login__clock span { font-size: 1.5cqw; color: rgba(255, 255, 255, 0.78); }
+  .lockscreen__clock { position: absolute; top: 5cqw; left: 0; right: 0; margin: 0; display: grid; justify-items: center; gap: 0.5cqw; text-shadow: 0 0.1cqw 1cqw rgba(0, 0, 0, 0.4); }
+  .lockscreen__clock b { font-size: 6.4cqw; font-weight: 300; letter-spacing: -0.02em; line-height: 1; }
+  .lockscreen__clock span { font-size: 1.5cqw; color: rgba(255, 255, 255, 0.78); }
 
-  .login__avatar { display: grid; place-items: center; width: 9cqw; height: 9cqw; border-radius: 50%; background: rgba(255, 255, 255, 0.16); border: 0.15cqw solid rgba(255, 255, 255, 0.32); margin-top: 6cqw; }
-  .login__avatar svg { width: 5cqw; height: 5cqw; }
-  .login__name { margin: 0; font-size: 2cqw; font-weight: 500; }
+  .lockscreen__avatar { display: grid; place-items: center; width: 9cqw; height: 9cqw; border-radius: 50%; background: rgba(255, 255, 255, 0.16); border: 0.15cqw solid rgba(255, 255, 255, 0.32); margin-top: 6cqw; }
+  .lockscreen__avatar svg { width: 5cqw; height: 5cqw; }
+  .lockscreen__name { margin: 0; font-size: 2cqw; font-weight: 500; }
 
-  .login__field { display: grid; align-items: center; width: 23cqw; height: 3.8cqw; padding: 0 1.6cqw; background: rgba(255, 255, 255, 0.14); border: 0.12cqw solid rgba(255, 255, 255, 0.28); border-radius: 999px; }
-  .login__dots { display: flex; gap: 0.8cqw; }
-  .login__dots i { width: 0.9cqw; height: 0.9cqw; border-radius: 50%; background: #fff; opacity: 0; transform: scale(0.4); transition: opacity 0.15s, transform 0.15s; }
-  .login__dots i.on { opacity: 1; transform: none; }
+  .lockscreen__field { display: grid; align-items: center; width: 23cqw; height: 3.8cqw; padding: 0 1.6cqw; background: rgba(255, 255, 255, 0.14); border: 0.12cqw solid rgba(255, 255, 255, 0.28); border-radius: 999px; }
+  .lockscreen__dots { display: flex; gap: 0.8cqw; }
+  .lockscreen__dots i { width: 0.9cqw; height: 0.9cqw; border-radius: 50%; background: #fff; opacity: 0; transform: scale(0.4); transition: opacity 0.15s, transform 0.15s; }
+  .lockscreen__dots i.on { opacity: 1; transform: none; }
 
-  .login__hint, .login__welcome { margin: 0; font-size: 1.2cqw; color: rgba(255, 255, 255, 0.7); transition: opacity 0.3s; }
-  .login__welcome { position: absolute; bottom: 9cqw; font-size: 1.8cqw; color: #fff; opacity: 0; }
-  .login[data-go] .login__welcome { opacity: 1; }
-  .login[data-go] .login__hint { opacity: 0; }
+  .lockscreen__hint, .lockscreen__welcome { margin: 0; font-size: 1.2cqw; color: rgba(255, 255, 255, 0.7); transition: opacity 0.3s; }
+  .lockscreen__welcome { position: absolute; bottom: 9cqw; font-size: 1.8cqw; color: #fff; opacity: 0; }
+  .lockscreen[data-go] .lockscreen__welcome { opacity: 1; }
+  .lockscreen[data-go] .lockscreen__hint { opacity: 0; }
 
   .wp {
     opacity: 0;
@@ -498,7 +498,7 @@ const chapters = [
 
   /* The first three chapters happen on the laptop. Their captions sit low and centred. */
   .caption[data-key='boot'],
-  .caption[data-key='login'],
+  .caption[data-key='session'],
   .caption[data-key='intro'] {
     left: 0;
     right: 0;
@@ -511,7 +511,7 @@ const chapters = [
   }
 
   .caption[data-key='boot'] .caption__title,
-  .caption[data-key='login'] .caption__title,
+  .caption[data-key='session'] .caption__title,
   .caption[data-key='intro'] .caption__title {
     font-size: clamp(28px, 4.4vw, 60px);
   }
@@ -613,7 +613,7 @@ const chapters = [
 
   /* --- Small screens: the caption goes to the bottom, centred --- */
   @media (max-width: 1100px) {
-    .caption:not([data-key='boot']):not([data-key='login']):not([data-key='intro']) {
+    .caption:not([data-key='boot']):not([data-key='session']):not([data-key='intro']) {
       left: 20px;
       right: 20px;
       bottom: 64px;
@@ -632,11 +632,11 @@ const chapters = [
     .stage .demo { position: relative; }
     .captions { position: relative; padding: 48px 24px 120px; }
     .caption[data-key='boot'],
-    .caption[data-key='login'] { display: none; }
+    .caption[data-key='session'] { display: none; }
     .laptop { inset: 0; width: auto; margin: 0; transform: none; }
     .laptop__lid { height: 100%; padding: 0; border-radius: 0; box-shadow: none; background: none; }
     .laptop__screen { aspect-ratio: auto; height: 100%; border-radius: 0; }
-    .laptop__base, .laptop__cam, .boot, .login { display: none; }
+    .laptop__base, .laptop__cam, .boot, .lockscreen { display: none; }
     .caption,
     .caption[data-key='intro'] {
       position: static;
