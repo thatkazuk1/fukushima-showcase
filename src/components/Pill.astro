@@ -1523,6 +1523,7 @@
   .fk .wpx-set[hidden], .fk .wpx-legend[hidden] { display: none; }
 
   /* Interface options */
+  .fk[data-reduce] *, .fk[data-reduce] *::before, .fk[data-reduce] *::after { transition-property: opacity, color, background-color, border-color, fill, stroke, box-shadow !important; }
   .fk[data-reduce] .pill { transition: opacity 150ms ease, background 150ms ease, border-color 150ms ease; }
   .fk[data-reduce] .surf, .fk[data-reduce] .surf.on { transition: opacity 150ms ease; }
   .fk[data-reduce] .bar { transition: opacity 150ms ease; }
@@ -1877,6 +1878,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .fk *, .fk *::before, .fk *::after { transition-property: opacity, color, background-color, border-color, fill, stroke, box-shadow !important; }
     .fk .pill { transition: opacity 150ms ease, background 150ms ease, border-color 150ms ease; }
     .fk .surf, .fk .surf.on { transition: opacity 150ms ease; }
     .fk .bar { transition: opacity 150ms ease; }
