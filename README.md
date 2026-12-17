@@ -1,53 +1,201 @@
 # fukushima-showcase
 
-The public site of [Fukushima](https://github.com/thatkazuk1/fukushima), a desktop shell for Hyprland.
-It is planned for `https://fukushima.kazuki.uk`.
+Scroll through the desktop shell. Try it. Nothing leaves your browser.
 
-The site has two jobs:
+## Table of Contents
 
-1. It shows Fukushima with an interactive demo. The demo recreates the interface in HTML, CSS and TypeScript. It runs as a scroll story with 20 chapters.
-2. It hosts the privacy policy that Google needs to check the Google Calendar access of the app.
+- [About the Project](#about-the-project)
+- [Project Status](#project-status)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Known Limitations](#known-limitations)
+- [Getting Started](#getting-started)
+  - [Dependencies](#dependencies)
+  - [Technology Stack](#technology-stack)
+  - [Third-party Services](#third-party-services)
+- [Installation & Development](#installation--development)
+  - [Validation](#validation)
+  - [Orchestrator](#orchestrator)
+- [How to Get Help](#how-to-get-help)
+- [Contributing](#contributing)
+- [Authors](#authors)
+  - [Repo Activity](#repo-activity)
+- [License](#license)
+- [Acknowledgements](#acknowledgements)
 
-The demo is not the app. All data in it is example data. The site has no tracker, no cookie and no third-party script.
+## About the Project
 
-## Quick start
+fukushima-showcase is the public site of [Fukushima](https://github.com/thatkazuk1/fukushima). Fukushima is a desktop shell for Hyprland on Linux. The site has two jobs.
 
-```bash
-npm install
-npm run dev
+1. It shows Fukushima with a live demo. A scroll story starts on a laptop that boots, shows a login screen and zooms into the desktop. The story then opens each surface of the shell: the launcher, the calendar, the wallpaper picker, the weather, the sound mixer, the Wi-Fi list and more.
+2. It hosts the pages that Google needs to check the Google Calendar access of the app: the Privacy Policy and a short page about the Google data that the app reads.
+
+The demo recreates the interface in HTML, CSS and TypeScript. It is not the app, and it shows no screenshot. All data in it is example data. The pages load no third-party script, set no cookie and use no browser storage.
+
+The site is planned for **<https://fukushima.kazuki.uk>**. It is not deployed yet. See [Project Status](#project-status).
+
+## Project Status
+
+This is a prototype. The site builds four pages, and the demo works in the desktop and mobile layouts that I tested.
+
+Open work before the site goes live:
+
+- No host is chosen, and the DNS record for `fukushima.kazuki.uk` does not exist.
+- The Privacy Policy has four `TODO` markers. Each marker names a claim that nobody has checked yet.
+- Three demo surfaces (Display, Media and Clipboard) were not compared with a clean capture of the running app.
+
+The repository is local and has no remote. `master` is the only branch.
+
+## Features
+
+- A scroll story with 20 chapters. Each chapter opens one surface of the shell.
+- A laptop frame with a boot screen, a login screen and a zoom into the desktop.
+- 23 demo surfaces, including the calendar, launcher, wallpaper picker, weather, usage dashboard, notifications, workspaces, sound, media, recorder, battery, system monitor, Wi-Fi, Bluetooth, clipboard, power and the Appearance pages.
+- Ten public-domain wallpapers. A theme engine takes its accent colours from the chosen wallpaper.
+- Keyboard control, touch control and a reduced-motion mode for every surface.
+- A Privacy Policy and a Google data page. Both read one list of permissions and one contact address from a single file.
+- A credits page with the author and the source of each wallpaper.
+- No tracker, no cookie, no browser storage and no font CDN. The scan in `make privacy` checks this.
+
+## Architecture
+
+fukushima-showcase is a static [Astro](https://astro.build) 5 site. The demo is plain TypeScript with no UI framework.
+
+```text
+src/
+├── pages/        One file for each URL: home, Google data, Privacy Policy, credits.
+├── layouts/      The page shell and the footer.
+├── components/   Pill.astro (the demo: markup, CSS and the script that joins the surfaces) and ScopeTable.astro.
+├── content/      The text of the Privacy Policy, in MDX.
+├── data/         Facts that more than one page uses: permissions, contact address, dates.
+├── lib/          One module for each surface, the scroll story and the theme engine.
+└── styles/       Global CSS and theme tokens.
+public/
+├── wallpapers/   Ten wallpapers, each in a full size and a small size.
+└── CNAME         The host name for GitHub Pages.
 ```
 
-The dev server runs at `http://localhost:4321`.
+- `src/components/Pill.astro` sizes every part with `calc(N * var(--u))`, where N is a logical pixel of the app. A layout function scales the pill to fit the window.
+- `src/lib/story.ts` maps the scroll position to a chapter. It drives the laptop, the wallpaper and the open surface.
+- `src/lib/theme.ts` holds the wallpaper list and the theme engine, which uses `@material/material-color-utilities`.
+- `src/data/fukushima.ts` is the one source for the permission list. The policy and the Google data page both read it.
 
-| Command | What it does |
+Each surface script has an API that the pill calls. The surfaces talk to each other only through events on `document` (`fk:command`, `fk:wallpaper`, `fk:fit` and `fk:display`).
+
+## Known Limitations
+
+The site is a prototype and it shows only what the app does, not how well it runs.
+
+- The demo is a recreation. A real Fukushima screen can differ from it in small ways.
+- Display (the screen settings), Media and Clipboard were not built from a clean capture of the running app. Each has a `TODO` in its source file.
+- The Main display options in the pill layout (Minimal, Classic and System) change only their own state. Nobody has checked what they look like in the app.
+- The project has no automated tests. Validation is the build and the privacy scan.
+- `npm run check` needs Node 20.19 or newer. It fails on Node 20.12.
+- I tested mobile on a 375 px window for the main surfaces only. I did not test the wallpaper hold-to-delete action by hand.
+- The demo pill keeps the Inter font. The rest of the page uses another set of fonts.
+
+## Getting Started
+
+### Dependencies
+
+To run the site on your computer:
+
+- **git** - to clone the repository.
+- **Node.js 20.3 or newer** - the range in `package.json` is `^20.3.0 || >=22.0.0`. Astro 5 is the newest major version that supports Node 20.
+- **npm** - it installs the packages.
+- **make** - optional. The `Makefile` wraps the commands.
+
+### Technology Stack
+
+- **Astro 5 and MDX** - the pages and the Privacy Policy text.
+- **TypeScript** - the demo, the scroll story and the theme engine.
+- **Material Color Utilities** - the colour roles of the theme engine.
+- **Fontsource** - self-hosted fonts: Bricolage Grotesque, Hanken Grotesk, Commit Mono, Inter and Zen Kaku Gothic New.
+- **GNU Make** - local tasks.
+
+### Third-party Services
+
+The site calls no third-party service at runtime. These services are part of the plan:
+
+- **GitHub** - the source of the Fukushima app, and a possible host for the site.
+- **Wikimedia Commons** - the source of the wallpapers. I downloaded them once. The site serves its own copies.
+
+No host is chosen yet.
+
+## Installation & Development
+
+```bash
+git clone <this repository>
+cd fukushima-showcase
+make install        # npm install
+make dev            # start the dev server on http://127.0.0.1:4321
+```
+
+Run `make` to list all targets. These are the main ones:
+
+| Target | What it does |
 |---|---|
-| `npm run dev` | Start the dev server. |
-| `npm run build` | Build the static site into `dist/`. |
-| `npm run preview` | Serve the built site. |
-| `npm run check` | Check the types in `.astro` and `.ts` files. |
+| `make dev` | Start the dev server. |
+| `make dev-stop` | Stop the process that listens on the dev port. |
+| `make build` | Build the static site into `dist/`. |
+| `make preview` | Build, then serve `dist/`. |
+| `make clean` | Delete `dist/` and `.astro/`. |
 
-The `Makefile` wraps these commands and adds a few more. Run `make` to list the targets.
+Without `make`, use `npm install`, `npm run dev`, `npm run build` and `npm run preview`.
 
-Node 20.3 or newer is required. Astro 5 is the newest major version that supports Node 20.
+### Validation
 
-Known limit: `npm run check` needs Node 20.19 or newer (or Node 22). It fails on Node 20.12 with `ERR_REQUIRE_ESM`. `npm run build` works on Node 20.12.
+Run the build and the privacy scan:
 
-## Pages
+```bash
+make verify
+```
 
-| URL | File | Content |
-|---|---|---|
-| `/` | `src/pages/index.astro` | The scroll story and the demo. |
-| `/google-data/` | `src/pages/google-data.astro` | The Google data that the app reads, and the permission table. |
-| `/privacy/` | `src/pages/privacy.astro` | The Privacy Policy. The text is in `src/content/privacy.mdx`. |
-| `/credits/` | `src/pages/credits.astro` | The author and the source of each wallpaper. |
+The scan searches `src/` and `public/` for browser storage, cookies, CDN fonts, outside scripts and network calls. It fails when it finds a match. On Node 20.19 or newer, run `make check` for the type check.
 
-Facts that more than one page uses (the permission list, the contact address, the dates) are in `src/data/fukushima.ts`.
+### Orchestrator
 
-## Assets
+The `dispatch-*` targets wrap the private `.dispatch/run` script of the agent orchestrator. They need the `.dispatch/` folder, which git does not track.
 
-- **Wallpapers:** ten public-domain works from Wikimedia Commons, in `public/wallpapers/`. The credits page lists them.
-- **Fonts:** Bricolage Grotesque (titles), Hanken Grotesk (body) and Commit Mono (labels) for the page text. The demo pill uses Inter, and the kanji uses Zen Kaku Gothic New. All fonts come from `@fontsource` packages and load from this site.
+```bash
+make dispatch-lint
+make dispatch-run PROMPT=<file> FILES=<a,b> [TIER=medium] [CONFIRM=1]
+make dispatch-clean TASK=<id>
+```
 
-## More
+## How to Get Help
 
-Engineering rules (setup, layout, privacy, style, checks and git) are in [CONTRIBUTING.md](CONTRIBUTING.md).
+This repository has no remote yet, so it has no issue page. Write to [tech@kazuki.uk](mailto:tech@kazuki.uk) for questions about the site or about the Google data. For bugs in Fukushima itself, open an issue in the [Fukushima repository](https://github.com/thatkazuk1/fukushima/issues).
+
+This is a small project with a single maintainer. There is no support channel or service-level agreement.
+
+## Contributing
+
+Pull requests are welcome after the repository gets a remote. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the setup, the privacy rules, the demo rules, the style and the git rules.
+
+Keep these rules in mind:
+
+- Never add a tracker, a cookie, browser storage or a third-party script.
+- Use only example data in the demo.
+- Check each surface against the running app.
+- Mark each claim that you cannot check with a `TODO` marker.
+
+**[Back to top](#table-of-contents)**
+
+## Authors
+
+**Desmond Edem** ([@thatkazuk1](https://github.com/thatkazuk1)) - project creator and sole maintainer.
+
+### Repo Activity
+
+The git history starts at one base commit. Each plan of the UI sprint has its own commit. Commit messages follow Conventional Commits.
+
+## License
+
+No open-source license is currently included. Copyright remains with the project author. The wallpapers are public-domain works. The credits page lists them.
+
+## Acknowledgements
+
+- **Emil Kowalski** - the `improve-animations` skill that audited the motion of the demo.
+- **Wikimedia Commons and the artists** - the public-domain wallpapers.
+- **Fontsource** - the packages that serve the fonts from this site.
