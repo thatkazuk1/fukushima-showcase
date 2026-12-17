@@ -167,7 +167,7 @@ make dispatch-clean TASK=<id>
 
 ## How to Get Help
 
-This repository has no remote yet, so it has no issue page. Write to [tech@kazuki.uk](mailto:tech@kazuki.uk) for questions about the site or about the Google data. For bugs in Fukushima itself, open an issue in the [Fukushima repository](https://github.com/thatkazuk1/fukushima/issues).
+For a problem with the site, open an issue in [this repository](https://github.com/thatkazuk1/fukushima-showcase/issues). Write to [tech@kazuki.uk](mailto:tech@kazuki.uk) for questions about the site or about the Google data. For bugs in Fukushima itself, open an issue in the [Fukushima repository](https://github.com/thatkazuk1/fukushima/issues).
 
 This is a small project with a single maintainer. There is no support channel or service-level agreement.
 

@@ -138,6 +138,11 @@ const chapters = [
   <main id="main">
     <section class="story" id="story" style={`--n: ${chapters.length}`} aria-label="Fukushima, one feature at a time">
       <div class="stage">
+        <header class="site-head">
+          <h1 class="site-head__name">Fukushima</h1>
+          <p class="site-head__tag">A desktop shell for Hyprland</p>
+        </header>
+
         <div class="laptop" aria-hidden="true">
           <div class="laptop__lid">
             <div class="laptop__screen">
@@ -183,7 +188,7 @@ const chapters = [
           {chapters.map((c, i) => (
             <li class={`caption${i === 0 ? ' on' : ''}`} data-key={c.key}>
               <p class="caption__kicker">{c.kicker}</p>
-              {i === 0 ? <h1 class="caption__title">{c.title}</h1> : <h2 class="caption__title">{c.title}</h2>}
+              <h2 class="caption__title">{c.title}</h2>
               <p class="caption__text">{c.text}</p>
               {'link' in c && c.link && <p class="caption__text"><a href={c.link.href}>{c.link.label}</a></p>}
             </li>
@@ -545,6 +550,40 @@ const chapters = [
     0% { transform: scaleY(0); opacity: 0; }
     40% { transform: scaleY(1); opacity: 1; }
     100% { transform: scaleY(1); opacity: 0; }
+  }
+
+  /* The name and the line below it. Google reads them on the home page. */
+  .site-head {
+    position: absolute;
+    top: 18px;
+    left: clamp(20px, 3.5vw, 48px);
+    z-index: 4;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .site-head__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #fff;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  }
+
+  .site-head__tag {
+    margin: 0;
+    font-family: var(--font-label);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.7);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
   }
 
   .story__links {
