@@ -4,7 +4,7 @@
  *
  * Chapters:
  *   0  A laptop with a dark screen. Scrolling starts the boot: log lines, the logo and a progress bar.
- *   1  The login screen. Scrolling types a password. The login fades out.
+ *   1  The lock screen. Scrolling types a code. The lock screen fades out.
  *   2  The bare desktop inside the laptop. Scrolling zooms in until the screen fills the page.
  *   3  The pill drops in.
  *   4  The hover face shows the workspace dots. Later the pill shows the workspace OSD: dots, then numbers.
@@ -105,16 +105,16 @@ if (story) {
   const hint = story.querySelector<HTMLElement>('.scrollhint');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // The laptop. The first three chapters show it boot, sign in and zoom until the screen fills the page.
+  // The laptop. The first three chapters show it boot, unlock and zoom until the screen fills the page.
   const stage = story.querySelector<HTMLElement>('.stage')!;
   const laptop = story.querySelector<HTMLElement>('.laptop')!;
   const screen = story.querySelector<HTMLElement>('.laptop__screen')!;
   const boot$ = story.querySelector<HTMLElement>('.boot')!;
   const logo$ = story.querySelector<HTMLElement>('.boot__logo')!;
   const bar$ = story.querySelector<HTMLElement>('.boot__bar i')!;
-  const login = story.querySelector<HTMLElement>('.login')!;
+  const login = story.querySelector<HTMLElement>('.lockscreen')!;
   const bootLines = Array.from(story.querySelectorAll<HTMLElement>('.boot__log li'));
-  const dots = Array.from(story.querySelectorAll<HTMLElement>('.login__dots i'));
+  const dots = Array.from(story.querySelectorAll<HTMLElement>('.lockscreen__dots i'));
   const clamp01 = (x: number): number => Math.min(1, Math.max(0, x));
   const smooth = (x: number): number => { const t = clamp01(x); return t * t * (3 - 2 * t); };
   let tx = 0;
