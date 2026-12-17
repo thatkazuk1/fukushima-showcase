@@ -26,6 +26,8 @@ The dev server runs at `http://localhost:4321`.
 | `npm run preview` | Serve the built site. |
 | `npm run check` | Check the types in `.astro` and `.ts` files. |
 
+The `Makefile` wraps these commands and adds a few more. Run `make` to list the targets.
+
 Node 20.3 or newer is required. Astro 5 is the newest major version that supports Node 20.
 
 Known limit: `npm run check` needs Node 20.19 or newer (or Node 22). It fails on Node 20.12 with `ERR_REQUIRE_ESM`. `npm run build` works on Node 20.12.

@@ -63,6 +63,8 @@ npm run check
 npm run build
 ```
 
+`make verify` runs the build and a scan of `src/` and `public/` for storage, trackers and calls to other hosts. `make dev-stop` stops the dev server. The `dispatch-*` targets wrap the private `.dispatch/run` script. Run `make` to list all targets.
+
 ## Git
 
 1. Never push to `master` (or `main`). Use a branch and a pull request.
