@@ -9,123 +9,129 @@ const chapters = [
   {
     key: 'boot',
     kicker: 'Fukushima',
-    title: 'Start with a laptop.',
-    text: 'It shows your Google Calendar, read-only. Scroll to turn it on.',
+    title: 'One pill. Your whole desktop.',
+    text: 'Fukushima is a desktop shell for Hyprland on Linux. It shows your Google Calendar, read-only. Scroll to see it.',
   },
   {
     key: 'session',
     kicker: 'The session',
-    title: 'The session starts.',
-    text: 'Fukushima starts with your Hyprland session. Nothing here asks for an account.',
+    title: 'It starts with Hyprland.',
+    text: 'Add one line to your Hyprland config. Fukushima then starts with your session. Nothing here asks for an account.',
   },
   {
     key: 'intro',
     kicker: 'The desktop',
     title: 'In the beginning, there was a wallpaper.',
-    text: 'A bare desktop. Nothing else is on the screen.',
+    text: 'A bare desktop. No panel, no dock and no icons.',
   },
   {
     key: 'pill',
     kicker: '01 · The pill',
     title: 'Then there was the pill.',
-    text: 'Fukushima is a desktop shell for Hyprland. The pill shows the time, the workspace and the battery.',
+    text: 'One small pill sits at the top of each monitor. It shows the time, the workspace and the battery. Every tool grows out of it.',
   },
   {
     key: 'workspaces',
     kicker: '02 · Workspaces',
     title: 'One pill. One menu.',
-    text: 'Hover the pill and it becomes a menu. Switch workspace, and the marker flows to the next dot. Then the dots turn into numbers.',
+    text: 'Hover the pill and it becomes a menu. Switch workspace, and the marker flows to the next dot.',
   },
   {
     key: 'launcher',
     kicker: '03 · Launcher',
     title: 'Find an app. Open it.',
-    text: 'The pill grows into a launcher. Type to search your apps. Type a sum, and it gives the answer.',
+    text: 'Type a few letters to find an app. Type a sum, and the launcher gives the answer.',
   },
   {
     key: 'calendar',
     kicker: '04 · Calendar',
-    title: 'Your month. Your events.',
-    text: 'The pill grows into a calendar. It can add events from your Google Calendar. Fukushima only reads them.',
-    link: { href: '/google-data/', label: 'Google Calendar and your data' },
+    title: 'Your month, in the pill.',
+    text: 'Pick a day and add a local event. Your Google events show beside it, read-only.',
   },
   {
     key: 'theme',
     kicker: '05 · Theme',
-    title: 'Your colours. From your wallpaper.',
-    text: 'In Dynamic mode, the pill takes its colours from the wallpaper. Try Light, Dark or Manual.',
+    title: 'Colours from your wallpaper.',
+    text: 'Choose light, dark, wallpaper colours or your own hue. Optional themes bring the same accent to GTK, Qt and terminal apps.',
   },
   {
     key: 'weather',
     kicker: '06 · Weather',
-    title: 'The sky. At a glance.',
-    text: 'The pill shows the weather now, the next hours and five days. Type a town to try it. The numbers are examples.',
+    title: 'The sky, without a browser.',
+    text: 'See the weather now, the next hours and five days. Type a town to try it. The numbers here are examples.',
   },
   {
     key: 'notifications',
     kicker: '07 · Notifications',
     title: 'Quiet until it matters.',
-    text: 'A notification arrives as a card on the pill. Then it waits in the inbox. Open the inbox, or switch on Do not disturb.',
+    text: 'A notification arrives as a card on the pill. Then it waits in the inbox. Do not disturb stops the cards.',
   },
   {
     key: 'usage',
-    kicker: '08 · Usage',
-    title: 'Know your limits before you hit them.',
-    text: 'One ring for each AI provider. The rings turn to flame at 80 percent and to red at 95. Scroll to add load.',
+    kicker: '08 · AI usage',
+    title: 'See your limit before you reach it.',
+    text: 'Rings show Codex, Claude and Antigravity limits from your own collector. The names here are examples.',
   },
   {
     key: 'wallpaper',
     kicker: '09 · Wallpaper',
     title: 'Change the wallpaper. Watch the wave.',
-    text: 'Pick a wallpaper in the strip. Fukushima applies it with a wave, and the pill colours follow. Scroll to see it.',
+    text: 'Pick a picture for one monitor or for all. Fukushima also plays video wallpapers and searches Wallhaven.',
   },
   {
     key: 'sound',
-    kicker: '10 · Sound',
-    title: 'Hear it. Set it.',
-    text: 'Set the volume and the microphone. Choose the output device. Scroll, and the media card shows what plays.',
+    kicker: '10 · Sound and media',
+    title: 'Set the sound. Control the music.',
+    text: 'Set the volume and the microphone, and choose the output device. Scroll to see the media card.',
   },
   {
     key: 'record',
-    kicker: '11 · Record',
+    kicker: '11 · Recorder',
     title: 'Record the screen.',
-    text: 'Choose a source and tap Start. Nothing records on this page. It adds an example clip to the list.',
+    text: 'Record a screen, a window or a region, with sound. On this page, Start only adds an example clip.',
   },
   {
     key: 'system',
     kicker: '12 · System',
-    title: 'Watch the load. Watch the charge.',
-    text: 'Three gauges show the processor, the graphics card and the memory. Scroll, and the battery card shows the charge.',
+    title: 'Watch the load and the charge.',
+    text: 'Three gauges show the processor, the graphics card and the memory. Scroll to see the battery card.',
   },
   {
     key: 'display',
     kicker: '13 · Display',
     title: 'Light for the room.',
-    text: 'Set the brightness, the colour and the scale. Scroll to dim the screen and switch on Night light.',
+    text: 'Set the brightness, the colour strength and the scale. Night light and keep awake are one tap.',
   },
   {
     key: 'network',
     kicker: '14 · Network',
-    title: 'Connected. Or not.',
-    text: 'See the Wi-Fi network, the speed and the other networks. Scroll, and the Bluetooth devices show. The names are examples.',
+    title: 'Know your connection.',
+    text: 'See ping, speed and address. Share the Wi-Fi with a QR code, or connect a Bluetooth device. The names here are examples.',
   },
   {
     key: 'clipboard',
     kicker: '15 · Clipboard',
     title: 'Everything you copied.',
-    text: 'Search the clipboard history. Hold the broom for one second to wipe it. The entries are examples.',
+    text: 'Search text and pictures that you copied. Press and hold the wipe button to delete all of them.',
   },
   {
     key: 'appearance',
     kicker: '16 · Appearance',
     title: 'Make it yours.',
-    text: 'Scroll to see the clock options and the font list. Pick a font, and the whole pill changes.',
+    text: 'Choose the face of the pill, the clock format and the font. You can also update Fukushima from here.',
   },
   {
     key: 'power',
     kicker: '17 · Power',
-    title: 'Then, quiet.',
-    text: 'Lock, end the session, suspend, restart or shut down. Each one is one tap. In this demo, no button runs.',
+    title: 'Safe against a stray click.',
+    text: 'Lock and sleep need one tap. Restart, shut down and end of session need a press and hold. In this demo, no button runs.',
+  },
+  {
+    key: 'get',
+    kicker: 'Get Fukushima',
+    title: 'Make it your desktop.',
+    text: 'Fukushima is free and open source, under the MIT licence. It runs on Hyprland with Quickshell. It builds on Ukishima and Ricelin.',
+    link: { href: facts.repo, label: 'Install Fukushima from GitHub' },
   },
 ];
 ---
@@ -133,7 +139,7 @@ const chapters = [
 <Base
   footer={false}
   title="Fukushima, a desktop shell for Hyprland"
-  description="Fukushima is an open-source desktop shell for Hyprland on Linux. One small pill grows into a launcher, a calendar, a theme switch and more. It can show your Google Calendar events, read-only."
+  description="Fukushima is an open-source desktop shell for Hyprland on Linux. One small pill grows into a launcher, a calendar, settings and more. It can show your Google Calendar events, read-only."
 >
   <main id="main">
     <section class="story" id="story" style={`--n: ${chapters.length}`} aria-label="Fukushima, one feature at a time">
@@ -216,7 +222,7 @@ const chapters = [
 <noscript>
   <style>
     .fk[data-away] .pill { transform: none; opacity: 1; }
-    .fk[data-away] ~ .keys, .fk[data-away] ~ .demo__note { opacity: 1; }
+    .fk[data-away] ~ .keys { opacity: 1; }
     .boot, .lockscreen { display: none; }
   </style>
 </noscript>
@@ -244,7 +250,7 @@ const chapters = [
     --lw: min(88vw, 1100px, calc((100svh - 400px) * 1.6));
     position: absolute;
     z-index: 1;
-    top: clamp(20px, 5vh, 64px);
+    top: clamp(50px, 6vh, 64px);
     left: 50%;
     width: var(--lw);
     margin-left: calc(var(--lw) / -2);
@@ -421,17 +427,13 @@ const chapters = [
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
 
+  /* The demo starts below the page header, so the header does not cover the pill. */
   .stage .demo {
     position: absolute;
-    top: 0;
+    top: 52px;
     left: 0;
     right: 0;
     z-index: 3;
-  }
-
-  .stage .demo__note {
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
-    color: rgba(255, 255, 255, 0.7);
   }
 
   .stage .key {
@@ -467,7 +469,7 @@ const chapters = [
     transition-delay: 0.2s;
   }
 
-  .caption a { pointer-events: auto; }
+  .caption.on a { pointer-events: auto; }
 
   .caption__kicker {
     margin: 0 0 12px;
@@ -540,7 +542,7 @@ const chapters = [
   .scrollhint i {
     display: block;
     width: 1px;
-    height: 34px;
+    height: 28px;
     background: linear-gradient(rgba(255, 255, 255, 0.7), transparent);
     transform-origin: top;
     animation: hint 2.2s ease-in-out infinite;
@@ -622,22 +624,29 @@ const chapters = [
     .caption__title { font-size: 28px; }
     .caption__text { font-size: 15px; }
     .story__links { left: 20px; right: auto; }
-    .scrollhint { bottom: 60px; }
+    /* The hint sits between the corner links and the first caption. */
+    .scrollhint { bottom: 46px; gap: 4px; }
+    .scrollhint i { height: 16px; }
+  }
+
+  /* Short phones have no room for the keyboard hint. */
+  @media (max-width: 600px) and (max-height: 750px) {
+    .stage .demo__hint { display: none; }
   }
 
   /* --- Reduced motion: no pinning, no drift. The reader clicks the pill. --- */
   @media (prefers-reduced-motion: reduce) {
     .story { height: auto; }
     .stage { position: relative; height: auto; min-height: 100vh; padding-bottom: 8px; }
-    .stage .demo { position: relative; }
+    .stage .demo { position: relative; top: 0; }
     .captions { position: relative; padding: 48px 24px 120px; }
-    .caption[data-key='boot'],
     .caption[data-key='session'] { display: none; }
     .laptop { inset: 0; width: auto; margin: 0; transform: none; }
     .laptop__lid { height: 100%; padding: 0; border-radius: 0; box-shadow: none; background: none; }
     .laptop__screen { aspect-ratio: auto; height: 100%; border-radius: 0; }
     .laptop__base, .laptop__cam, .boot, .lockscreen { display: none; }
     .caption,
+    .caption[data-key='boot'],
     .caption[data-key='intro'] {
       position: static;
       width: auto;
@@ -648,6 +657,7 @@ const chapters = [
       opacity: 1;
       transform: none;
     }
+    .caption.on a, .caption a { pointer-events: auto; }
     .wp, .wp.on { animation: none; transition: none; }
     .scrollhint { display: none; }
     .story__links { position: relative; right: auto; left: auto; bottom: auto; padding: 0 24px 24px; }

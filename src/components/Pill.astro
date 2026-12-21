@@ -485,7 +485,6 @@
     <button type="button" class="key key--act" id="send-note"><kbd>S</kbd> Send a notification <span class="badge" data-badge="inbox">3</span></button>
   </div>
   <p class="demo__hint">Hover the pill to open the menu. Touch: tap the bar. Keys: C L W E U N V R M B Y D P F K X H T.</p>
-  <p class="demo__note">Interactive demo. It recreates the Fukushima interface. The events and the values are examples.</p>
 </section>
 
 <style is:global>
@@ -555,15 +554,13 @@
   }
 
   .fk[data-away] ~ .keys,
-  .fk[data-away] ~ .demo__hint,
-  .fk[data-away] ~ .demo__note {
+  .fk[data-away] ~ .demo__hint {
     opacity: 0;
     pointer-events: none;
   }
 
   .keys,
-  .demo__hint,
-  .demo__note {
+  .demo__hint {
     transition: opacity 0.4s;
   }
 
@@ -1824,14 +1821,6 @@
     border-radius: 5px;
   }
 
-  .demo__note {
-    margin: 14px 0 0;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    letter-spacing: 0.04em;
-    color: var(--text-faint);
-  }
-
   @media (hover: hover) and (pointer: fine) {
     .fk .ib:hover { color: var(--bright); background: color-mix(in srgb, var(--cream) 10%, transparent); }
     .fk .wx-city:hover { color: var(--subtle); }
@@ -1981,7 +1970,7 @@
     pill.style.setProperty('--h', String(logical));
     // A tall surface (weather) must fit in the window. Shrink the scale for it. Leave room for the keys below.
     // The keys, the hint and the note sit under the pill. The caption of the story sits at the bottom. Keep them apart.
-    const under = ['.keys', '.demo__hint', '.demo__note'].reduce((n, q) => n + (document.querySelector<HTMLElement>(q)?.offsetHeight ?? 0), 0) + 64;
+    const under = ['.keys', '.demo__hint'].reduce((n, q) => n + (document.querySelector<HTMLElement>(q)?.offsetHeight ?? 0), 0) + 64 + (fk.parentElement?.offsetTop ?? 0);
     const cap = document.querySelector<HTMLElement>('.caption.on');
     const floor = Math.min(cap ? cap.getBoundingClientRect().top : window.innerHeight, window.innerHeight - 40);
     const fit = Math.max(160, floor - under) / logical;

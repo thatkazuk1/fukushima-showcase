@@ -50,7 +50,7 @@ The remote is `thatkazuk1/fukushima-showcase` on GitHub. `master` is the default
 
 ## Features
 
-- A scroll story with 20 chapters. Each chapter opens one surface of the shell.
+- A scroll story with 21 chapters. It ends with a link to install Fukushima.
 - A laptop frame with a boot screen, a login screen and a zoom into the desktop.
 - 23 demo surfaces, including the calendar, launcher, wallpaper picker, weather, usage dashboard, notifications, workspaces, sound, media, recorder, battery, system monitor, Wi-Fi, Bluetooth, clipboard, power and the Appearance pages.
 - Ten public-domain wallpapers. A theme engine takes its accent colours from the chosen wallpaper.
