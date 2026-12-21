@@ -68,6 +68,7 @@ const PLAN: Command[] = [
   { presence: true, surface: 'clipboard', mode: 'dynamic', wallpaper: 'temeraire', type: '' },
   { presence: true, surface: 'appearance', mode: 'dynamic', wallpaper: 'temeraire', type: '' },
   { presence: true, surface: 'power', mode: 'dynamic', wallpaper: 'temeraire', type: '' },
+  { presence: true, surface: null, mode: 'dynamic', wallpaper: 'temeraire', type: '' },
 ];
 
 /**
@@ -238,12 +239,12 @@ if (story) {
         inboxShown = false;
         wsStep = 0;
         subStep = 0;
+        caps.forEach((cap, i) => cap.classList.toggle('on', i === c));
         send(PLAN[c]);
         if (displayDirty && c !== DISPLAY_CHAPTER) {
           displayDirty = false;
           send({ display: { brightness: 1, night: false } });
         }
-        caps.forEach((cap, i) => cap.classList.toggle('on', i === c));
         if (hint) hint.classList.toggle('gone', c > 0);
       }
 

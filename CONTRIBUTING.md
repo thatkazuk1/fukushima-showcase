@@ -38,7 +38,7 @@ These rules protect the Google review. Do not break them.
 
 ## The demo
 
-1. The demo recreates the Fukushima interface. It is not the app. Keep the label "Interactive demo" visible.
+1. The demo recreates the Fukushima interface. It is not the app.
 2. Take colours and sizes from the Fukushima source (`config/Theme.qml` and `modules/surfaces/`). Do not guess.
 3. Sizes in `Pill.astro` use `calc(N * var(--u))`. N is a logical pixel of the app.
 4. Each surface must work with the keyboard and must respect `prefers-reduced-motion`. In reduced motion, keep short fades and remove movement.
